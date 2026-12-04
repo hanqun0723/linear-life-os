@@ -1,4 +1,4 @@
-const CACHE_NAME = "linear-life-shell-v5";
+const CACHE_NAME = "linear-life-shell-v6";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

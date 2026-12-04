@@ -1477,17 +1477,59 @@
     }
 
     .peek-drawer.open {
-      width: clamp(320px, 34vw, 440px);
+      width: var(--peek-width, clamp(500px, 48vw, 680px));
       border-left-width: 1px;
       box-shadow: var(--shadow-peek);
       opacity: 1;
       pointer-events: auto;
     }
 
+    body.peek-expanded .peek-drawer.open {
+      width: min(960px, 78vw);
+    }
+
+    body.peek-resizing .peek-drawer {
+      transition: none !important;
+      user-select: none;
+    }
+
+    body.peek-resizing {
+      cursor: col-resize;
+      user-select: none;
+    }
+
+    .peek-resize-handle {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 7px;
+      cursor: col-resize;
+      z-index: 40;
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+
+    .peek-resize-handle::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+
+    .peek-resize-handle:hover::after,
+    body.peek-resizing .peek-resize-handle::after {
+      background: var(--blue);
+    }
+
     .peek-drawer .peek-topbar,
     .peek-drawer .peek-scroll {
-      width: clamp(320px, 34vw, 440px);
-      min-width: 320px;
+      width: 100%;
+      min-width: 340px;
       transform: translateX(18px);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1495,6 +1537,12 @@
     .peek-drawer.open .peek-topbar,
     .peek-drawer.open .peek-scroll {
       transform: translateX(0);
+    }
+
+    .peek-inner {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
     }
 
     @keyframes peekFadeIn {
@@ -1623,7 +1671,9 @@
       line-height: 1.7;
       padding: 6px 8px;
       margin: 0 -8px;
-      resize: vertical;
+      resize: none;
+      overflow-y: hidden;
+      min-height: 72px;
       outline: none;
       transition: background 0.12s, border-color 0.12s;
     }
@@ -1747,8 +1797,10 @@
       color: var(--ink-strong);
       font-family: inherit;
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.65;
+      min-height: 80px;
       resize: none;
+      overflow-y: hidden;
       outline: none;
     }
 
@@ -2946,6 +2998,11 @@
         pointer-events: auto;
       }
 
+      .peek-resize-handle,
+      #detail-expand-btn {
+        display: none !important;
+      }
+
       .peek-drawer .peek-topbar,
       .peek-drawer .peek-scroll {
         width: 100% !important;
@@ -3202,6 +3259,7 @@
 
   <!-- 3. Push-Left Side-Peek Drawer -->
   <aside class="peek-drawer" id="detail-pane">
+    <div class="peek-resize-handle" id="peek-resize-handle" title="左右拖曳調整視窗寬度（雙擊還原預設）"></div>
     <div class="peek-topbar">
       <div class="peek-topbar-left">
         <button class="icon-btn" type="button" id="detail-close-btn" title="收起預覽 (Esc)">
@@ -3210,6 +3268,11 @@
           </svg>
           <span class="mobile-back-label">返回列表</span>
         </button>
+        <button class="icon-btn" type="button" id="detail-expand-btn" title="展開寬頁閱讀">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4"/>
+          </svg>
+        </button>
       </div>
       <div class="peek-topbar-right">
         <button class="mini-btn danger" type="button" id="detail-delete-btn">刪除這筆資料</button>
@@ -3217,40 +3280,42 @@
     </div>
 
     <div class="peek-scroll">
-      <input class="peek-title" type="text" id="detail-title-input" />
+      <div class="peek-inner">
+        <input class="peek-title" type="text" id="detail-title-input" />
 
-      <div class="props-list" id="detail-props"></div>
+        <div class="props-list" id="detail-props"></div>
 
-      <div class="page-block">
-        <div class="block-header">
-          <span class="block-title">置頂說明</span>
-          <button class="btn-subtle" type="button" id="save-desc-btn" style="display:none;">儲存說明</button>
-        </div>
-        <textarea
-          class="notion-textarea"
-          id="detail-desc-input"
-          rows="3"
-          placeholder="點擊這裡補充背景說明、目標或參考連結..."
-        ></textarea>
-      </div>
-
-      <div>
-        <div class="thread-header">
-          <span class="block-title" id="thread-title">討論串筆記 (0)</span>
-          <button class="mini-btn" type="button" id="thread-sort-btn">時間：舊到新</button>
-        </div>
-
-        <div class="comment-stream" id="comment-list"></div>
-
-        <div class="note-composer">
+        <div class="page-block">
+          <div class="block-header">
+            <span class="block-title">置頂說明</span>
+            <button class="btn-subtle" type="button" id="save-desc-btn" style="display:none;">儲存說明</button>
+          </div>
           <textarea
-            id="new-comment-input"
+            class="notion-textarea"
+            id="detail-desc-input"
             rows="3"
-            placeholder="在討論串記下新筆記... (Cmd / Ctrl + Enter 送出)"
+            placeholder="點擊這裡補充背景說明、目標或參考連結..."
           ></textarea>
-          <div class="note-composer-bar">
-            <span>送出後自動更新 Modified 時間</span>
-            <button class="btn-blue" type="button" id="add-comment-btn">新增筆記</button>
+        </div>
+
+        <div>
+          <div class="thread-header">
+            <span class="block-title" id="thread-title">討論串筆記 (0)</span>
+            <button class="mini-btn" type="button" id="thread-sort-btn">時間：舊到新</button>
+          </div>
+
+          <div class="comment-stream" id="comment-list"></div>
+
+          <div class="note-composer">
+            <textarea
+              id="new-comment-input"
+              rows="3"
+              placeholder="在討論串記下新筆記... (Cmd / Ctrl + Enter 送出)"
+            ></textarea>
+            <div class="note-composer-bar">
+              <span>送出後自動更新 Modified 時間</span>
+              <button class="btn-blue" type="button" id="add-comment-btn">新增筆記</button>
+            </div>
           </div>
         </div>
       </div>
@@ -5090,7 +5155,9 @@
           if (!issue.comments) issue.comments = { nodes: [] };
           issue.comments.nodes.push(res.commentCreate.comment);
           issue.updatedAt = res.commentCreate.comment.createdAt;
-          document.getElementById("new-comment-input").value = "";
+          const commentInputEl = document.getElementById("new-comment-input");
+          commentInputEl.value = "";
+          autoResizeTextarea(commentInputEl, 80);
           renderAll();
           showToast("已新增筆記");
         }
@@ -6195,6 +6262,19 @@
       }
     }
 
+    function autoResizeTextarea(el, minHeight = 76) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = `${Math.max(minHeight, el.scrollHeight)}px`;
+    }
+
+    function autoResizeAllDetailTextareas() {
+      autoResizeTextarea(document.getElementById("detail-desc-input"), 72);
+      autoResizeTextarea(document.getElementById("new-comment-input"), 80);
+      const editingTa = document.querySelector("#comment-list textarea.notion-textarea");
+      if (editingTa) autoResizeTextarea(editingTa, 80);
+    }
+
     let lastRenderedIssueId = null;
 
     function renderDetailPane() {
@@ -6215,7 +6295,9 @@
       document.body.classList.add("peek-open");
 
       if (issueChanged) {
-        document.getElementById("new-comment-input").value = "";
+        const newCommentEl = document.getElementById("new-comment-input");
+        newCommentEl.value = "";
+        autoResizeTextarea(newCommentEl, 80);
         const scrollEl = pane.querySelector(".peek-scroll");
         if (scrollEl) {
           scrollEl.classList.remove("switching");
@@ -6383,6 +6465,7 @@
       if (!state.descDirty && document.activeElement !== descInput) {
         descInput.value = issue.description || "";
       }
+      requestAnimationFrame(() => autoResizeTextarea(descInput, 72));
       document.getElementById("save-desc-btn").style.display = state.descDirty ? "inline-block" : "none";
 
       // Discussion Thread
@@ -6451,9 +6534,10 @@
           if (state.editingCommentId === comment.id) {
             const editArea = document.createElement("textarea");
             editArea.className = "notion-textarea";
-            editArea.style.cssText = "border:1px solid var(--border-strong); background:var(--bg-canvas); margin:4px 0;";
+            editArea.style.cssText = "border:1px solid var(--border-strong); background:var(--bg-canvas); margin:4px 0; padding:10px 12px;";
             editArea.rows = 3;
             editArea.value = comment.body || "";
+            editArea.addEventListener("input", () => autoResizeTextarea(editArea, 80));
             editArea.addEventListener("keydown", e => {
               if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
                 e.preventDefault();
@@ -6484,7 +6568,9 @@
 
             editFooter.append(cancelBtn, saveBtn);
             content.append(editArea, editFooter);
+            requestAnimationFrame(() => autoResizeTextarea(editArea, 80));
             setTimeout(() => {
+              autoResizeTextarea(editArea, 80);
               editArea.focus();
               editArea.setSelectionRange(editArea.value.length, editArea.value.length);
             }, 0);
@@ -6913,7 +6999,76 @@
       renderDatabaseTable();
     });
 
-    // Detail Peek Events
+    // Detail Peek Events (Expand Toggle + Drag-to-Resize + Auto-Grow Textareas)
+    const detailExpandBtnEl = document.getElementById("detail-expand-btn");
+    const peekResizeHandleEl = document.getElementById("peek-resize-handle");
+
+    function updatePeekExpandIcon() {
+      const expanded = document.body.classList.contains("peek-expanded");
+      detailExpandBtnEl.title = expanded ? "切回側邊預覽" : "展開寬頁閱讀";
+      detailExpandBtnEl.innerHTML = expanded
+        ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 6H10V2.5M2.5 10H6v3.5M10 6l3.5-3.5M6 10l-3.5 3.5"/></svg>'
+        : '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4"/></svg>';
+    }
+
+    const savedPeekWidth = parseInt(localStorage.getItem("peek_width") || "", 10);
+    if (!Number.isNaN(savedPeekWidth) && savedPeekWidth >= 380) {
+      document.documentElement.style.setProperty("--peek-width", `${savedPeekWidth}px`);
+    }
+    if (localStorage.getItem("peek_expanded") === "1") {
+      document.body.classList.add("peek-expanded");
+    }
+    updatePeekExpandIcon();
+
+    detailExpandBtnEl.addEventListener("click", () => {
+      const next = !document.body.classList.contains("peek-expanded");
+      document.body.classList.toggle("peek-expanded", next);
+      localStorage.setItem("peek_expanded", next ? "1" : "0");
+      updatePeekExpandIcon();
+      setTimeout(autoResizeAllDetailTextareas, 300);
+    });
+
+    peekResizeHandleEl.addEventListener("pointerdown", e => {
+      if (isMobileViewport()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      document.body.classList.remove("peek-expanded");
+      localStorage.setItem("peek_expanded", "0");
+      updatePeekExpandIcon();
+      document.body.classList.add("peek-resizing");
+
+      const onMove = ev => {
+        const minW = 380;
+        const maxW = Math.max(560, Math.round(window.innerWidth * 0.85));
+        const nextW = Math.max(minW, Math.min(maxW, Math.round(window.innerWidth - ev.clientX)));
+        document.documentElement.style.setProperty("--peek-width", `${nextW}px`);
+        autoResizeAllDetailTextareas();
+      };
+
+      const onUp = () => {
+        document.body.classList.remove("peek-resizing");
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+        const cur = parseInt(getComputedStyle(document.getElementById("detail-pane")).width, 10);
+        if (!Number.isNaN(cur) && cur >= 380) {
+          localStorage.setItem("peek_width", String(cur));
+        }
+        autoResizeAllDetailTextareas();
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    });
+
+    peekResizeHandleEl.addEventListener("dblclick", () => {
+      document.documentElement.style.removeProperty("--peek-width");
+      localStorage.removeItem("peek_width");
+      document.body.classList.remove("peek-expanded");
+      localStorage.setItem("peek_expanded", "0");
+      updatePeekExpandIcon();
+      setTimeout(autoResizeAllDetailTextareas, 300);
+    });
+
     document.getElementById("detail-close-btn").addEventListener("click", () => {
       flushDetailEdits();
       state.selectedIssueId = null;
@@ -6943,6 +7098,7 @@
     });
 
     document.getElementById("detail-desc-input").addEventListener("input", e => {
+      autoResizeTextarea(e.target, 72);
       const issue = state.issues.find(i => i.id === state.selectedIssueId);
       state.descDirty = issue ? e.target.value !== (issue.description || "") : false;
       document.getElementById("save-desc-btn").style.display = state.descDirty ? "inline-block" : "none";
@@ -6982,7 +7138,11 @@
       if (issue) addComment(issue, document.getElementById("new-comment-input").value);
     });
 
-    document.getElementById("new-comment-input").addEventListener("keydown", e => {
+    const newCommentInputEl = document.getElementById("new-comment-input");
+    newCommentInputEl.addEventListener("input", e => {
+      autoResizeTextarea(e.target, 80);
+    });
+    newCommentInputEl.addEventListener("keydown", e => {
       if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
         e.preventDefault();
         const issue = state.issues.find(i => i.id === state.selectedIssueId);
