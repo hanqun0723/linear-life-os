@@ -337,25 +337,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 8px 12px;
+      padding: 2px 6px 10px;
     }
 
     .workspace-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 14px;
+      gap: 7px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-strong);
     }
 
     .workspace-avatar {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
       background: var(--ink-strong);
       color: var(--bg-canvas);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       display: grid;
       place-items: center;
@@ -383,11 +383,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 10px 6px;
+      padding: 8px 8px 5px;
     }
 
     .nav-section-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.04em;
       color: var(--ink-faint);
@@ -442,7 +442,7 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .nav-project-group {
@@ -477,17 +477,17 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       width: 100%;
-      padding: 7px 10px 7px 6px;
+      padding: 5.5px 8px 5.5px 5px;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 400;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       cursor: pointer;
       text-align: left;
       transition: background 0.14s, color 0.14s;
@@ -507,8 +507,8 @@
     }
 
     .nav-chevron {
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       display: inline-grid;
       place-items: center;
       color: var(--ink-faint);
@@ -529,9 +529,9 @@
     .nav-sublist {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      margin: 2px 0 4px 16px;
-      padding-left: 10px;
+      gap: 1.5px;
+      margin: 2px 0 3px 14px;
+      padding-left: 9px;
       border-left: 1px solid var(--border);
     }
 
@@ -539,15 +539,15 @@
       position: relative;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
-      padding: 5px 10px;
+      padding: 4.5px 8px;
       border: none;
-      border-radius: 7px;
+      border-radius: 6px;
       background: transparent;
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 400;
       cursor: pointer;
       text-align: left;
@@ -599,12 +599,12 @@
 
     .nav-subadd {
       color: var(--ink-faint);
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .nav-item .hover-del-btn {
       position: absolute;
-      right: 8px;
+      right: 6px;
       top: 50%;
       transform: translateY(-50%);
     }
@@ -625,15 +625,20 @@
     }
 
     .nav-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
       background: color-mix(in srgb, var(--icon-color, var(--ink-muted)) 14%, transparent);
       color: var(--icon-color, var(--ink-muted));
       transition: background 0.14s, color 0.14s;
+    }
+
+    .nav-icon svg {
+      width: 12.5px;
+      height: 12.5px;
     }
 
     .nav-item.active .nav-icon {
@@ -648,21 +653,26 @@
     }
 
     .nav-count {
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--ink-faint);
       font-variant-numeric: tabular-nums;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--bg-hover) 70%, transparent);
       transition: opacity 0.14s ease;
     }
 
     .sidebar-footer {
-      padding-top: 10px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 1px;
+    }
+
+    .sidebar-footer .nav-item {
+      font-size: 12px;
+      padding: 5px 8px;
     }
 
     .new-project-box {
@@ -2491,47 +2501,66 @@
       display: none !important;
     }
 
+    body.kingdom-mode .page-scroll {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
     body.kingdom-mode .page-container {
-      max-width: 1240px;
-      padding: 18px clamp(14px, 2.6vw, 28px) 36px;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      display: flex;
     }
 
     body.kingdom-mode .kingdom-view {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 368px);
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    body.kingdom-mode.peek-open .kingdom-view {
-      grid-template-columns: 1fr;
+      --k-insp-w: clamp(316px, 27vw, 358px);
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .kingdom-stage-card {
       position: relative;
-      border-radius: 22px;
-      background: radial-gradient(circle at 46% 36%, var(--k-canvas-radial) 0%, var(--k-canvas-bg) 100%);
-      border: 1px solid var(--border);
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 0;
+      background: radial-gradient(circle at 46% 42%, var(--k-canvas-radial) 0%, var(--k-canvas-bg) 100%);
+      border: none;
       overflow: hidden;
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      min-height: 520px;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+      padding: 52px calc(var(--k-insp-w) + 28px) 52px 18px;
+      transition: padding-right 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    body.kingdom-insp-collapsed .kingdom-stage-card,
+    body.kingdom-mode.peek-open .kingdom-stage-card {
+      padding-right: 18px;
     }
 
     .kingdom-svg {
       width: 100%;
-      height: auto;
-      max-height: 580px;
+      height: 100%;
+      max-width: 1120px;
+      max-height: 100%;
       display: block;
       user-select: none;
     }
 
     .kingdom-hud-top {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 16px;
+      left: 18px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -2545,7 +2574,7 @@
       font-size: 12px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
-      z-index: 5;
+      z-index: 6;
     }
 
     .kingdom-hud-top strong {
@@ -2559,10 +2588,39 @@
       background: var(--border-strong);
     }
 
+    .kingdom-insp-toggle {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--k-glass-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 0.5px solid var(--border-strong);
+      color: var(--ink-strong);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      z-index: 8;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .kingdom-insp-toggle:hover {
+      background: var(--bg-elevated);
+      border-color: var(--ink-faint);
+    }
+
     .kingdom-ticker {
       position: absolute;
-      left: 14px;
-      bottom: 14px;
+      left: 18px;
+      bottom: 16px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -2576,11 +2634,11 @@
       font-size: 12px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
-      max-width: calc(100% - 28px);
+      max-width: calc(100% - 36px);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      z-index: 5;
+      z-index: 6;
     }
 
     .kingdom-ticker strong {
@@ -2598,14 +2656,56 @@
     }
 
     .kingdom-inspector {
-      border-radius: 22px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: var(--k-insp-w);
+      border-radius: 20px;
+      background: var(--k-glass-bg);
+      backdrop-filter: saturate(180%) blur(28px);
+      -webkit-backdrop-filter: saturate(180%) blur(28px);
+      border: 0.5px solid var(--border-strong);
+      box-shadow: var(--shadow-popover);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      min-height: 520px;
-      max-height: 640px;
+      z-index: 12;
+      transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.22s ease;
+    }
+
+    body.kingdom-insp-collapsed .kingdom-inspector,
+    body.kingdom-mode.peek-open .kingdom-inspector {
+      transform: translateX(calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .k-dist-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .k-insp-collapse-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 0.5px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+
+    .k-insp-collapse-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink-strong);
+      border-color: var(--border-strong);
     }
 
     .kingdom-insp-scroll {
@@ -2820,7 +2920,7 @@
     .k-insp-footer {
       padding: 10px 14px 12px;
       border-top: 1px solid var(--border);
-      background: var(--bg-elevated);
+      background: transparent;
     }
 
     .k-quick-form {
@@ -2911,15 +3011,68 @@
     .k-wisp.w2 { animation-delay: 1.4s; }
 
     @media (max-width: 960px) {
+      body.kingdom-mode .page-scroll {
+        overflow-y: auto;
+        display: block;
+      }
+      body.kingdom-mode .page-container {
+        height: auto;
+        display: block;
+        padding: 12px 14px calc(36px + env(safe-area-inset-bottom, 0px));
+      }
       body.kingdom-mode .kingdom-view {
-        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
       }
       .kingdom-stage-card {
+        height: auto;
         min-height: 310px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        padding: 48px 8px 46px !important;
+      }
+      .kingdom-svg {
+        height: auto;
+        max-height: 440px;
+      }
+      .kingdom-hud-top {
+        top: 10px;
+        left: 10px;
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11.5px;
+      }
+      .kingdom-insp-toggle {
+        top: 10px;
+        right: 10px;
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11.5px;
+        z-index: 15;
+      }
+      .kingdom-ticker {
+        left: 10px;
+        bottom: 10px;
+        height: 28px;
+        padding: 0 10px;
+        font-size: 11.5px;
       }
       .kingdom-inspector {
+        position: static;
+        width: 100%;
+        margin-top: 12px;
         min-height: 0;
         max-height: none;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--bg-elevated);
+        box-shadow: none;
+      }
+      body.kingdom-insp-collapsed .kingdom-inspector {
+        display: none;
       }
       .k-quick-form input {
         font-size: 16px !important;
@@ -2999,20 +3152,20 @@
       }
 
       .nav-item {
-        padding: 10px 10px;
-        min-height: 42px;
-        font-size: 14.5px;
+        padding: 8.5px 10px;
+        min-height: 40px;
+        font-size: 13.5px;
       }
 
       .nav-chevron {
-        width: 24px;
-        height: 24px;
+        width: 22px;
+        height: 22px;
       }
 
       .nav-subitem {
-        padding: 8px 10px 8px 12px;
-        min-height: 38px;
-        font-size: 13.5px;
+        padding: 7px 10px 7px 12px;
+        min-height: 36px;
+        font-size: 12.5px;
       }
 
       /* Never overlap trash / reorder buttons on counts in sidebar! */
@@ -3822,6 +3975,14 @@
               <span><strong id="kingdom-done-count">0</strong> 項已築成</span>
             </div>
 
+            <button class="kingdom-insp-toggle" type="button" id="kingdom-insp-toggle-btn" title="收合或展開右側面板">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2.5" width="12" height="11" rx="2"/>
+                <path d="M10 2.5v11"/>
+              </svg>
+              <span id="kingdom-insp-toggle-text">展開清單</span>
+            </button>
+
             <svg class="kingdom-svg" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <filter id="kSoftShadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -4133,6 +4294,7 @@
       kingdomSelectedProjectId: null,
       lastNonKingdomProjectId: ALL_PROJECTS_ID,
       kingdomUpgradedProjectId: null,
+      kingdomInspCollapsed: localStorage.getItem("kingdom_insp_collapsed") === "1",
       checkedIssueIds: new Set()
     };
 
@@ -6493,43 +6655,48 @@
       }
 
       heroMeta.innerHTML = "";
-      const pill = document.createElement("span");
-      pill.className = "hero-stat-pill";
-      if (counts.all === 0) {
-        pill.textContent = "尚無項目";
-        heroMeta.appendChild(pill);
+      if (isKingdom) {
+        heroMeta.style.display = "none";
       } else {
-        const pct = Math.round((counts.closed / counts.all) * 100);
-        const track = document.createElement("span");
-        track.className = "hero-progress-track";
-        const fill = document.createElement("span");
-        fill.className = "hero-progress-fill";
-        fill.style.width = `${pct}%`;
-        fill.style.setProperty("--accent-color", accentColor);
-        track.appendChild(fill);
+        heroMeta.style.display = "";
+        const pill = document.createElement("span");
+        pill.className = "hero-stat-pill";
+        if (counts.all === 0) {
+          pill.textContent = "尚無項目";
+          heroMeta.appendChild(pill);
+        } else {
+          const pct = Math.round((counts.closed / counts.all) * 100);
+          const track = document.createElement("span");
+          track.className = "hero-progress-track";
+          const fill = document.createElement("span");
+          fill.className = "hero-progress-fill";
+          fill.style.width = `${pct}%`;
+          fill.style.setProperty("--accent-color", accentColor);
+          track.appendChild(fill);
 
-        const doneTxt = document.createElement("span");
-        doneTxt.textContent = `${counts.closed} / ${counts.all} 完成`;
-        pill.append(track, doneTxt);
+          const doneTxt = document.createElement("span");
+          doneTxt.textContent = `${counts.closed} / ${counts.all} 完成`;
+          pill.append(track, doneTxt);
 
-        if (counts.progress > 0) {
-          const sep1 = document.createElement("span");
-          sep1.className = "hero-meta-sep";
-          sep1.textContent = "·";
-          const progTxt = document.createElement("span");
-          progTxt.textContent = `${counts.progress} 進行中`;
-          pill.append(sep1, progTxt);
+          if (counts.progress > 0) {
+            const sep1 = document.createElement("span");
+            sep1.className = "hero-meta-sep";
+            sep1.textContent = "·";
+            const progTxt = document.createElement("span");
+            progTxt.textContent = `${counts.progress} 進行中`;
+            pill.append(sep1, progTxt);
+          }
+
+          if (latestIso) {
+            const sep2 = document.createElement("span");
+            sep2.className = "hero-meta-sep";
+            sep2.textContent = "·";
+            const timeTxt = document.createElement("span");
+            timeTxt.textContent = `更新 ${formatRelative(latestIso)}`;
+            pill.append(sep2, timeTxt);
+          }
+          heroMeta.appendChild(pill);
         }
-
-        if (latestIso) {
-          const sep2 = document.createElement("span");
-          sep2.className = "hero-meta-sep";
-          sep2.textContent = "·";
-          const timeTxt = document.createElement("span");
-          timeTxt.textContent = `更新 ${formatRelative(latestIso)}`;
-          pill.append(sep2, timeTxt);
-        }
-        heroMeta.appendChild(pill);
       }
 
       document.querySelectorAll("#filter-tabs .view-tab-count").forEach(el => {
@@ -7592,6 +7759,24 @@
       kingdomRafId = requestAnimationFrame(tickKingdomSociety);
     }
 
+    function setKingdomInspCollapsed(collapsed) {
+      state.kingdomInspCollapsed = Boolean(collapsed);
+      document.body.classList.toggle("kingdom-insp-collapsed", state.kingdomInspCollapsed);
+      localStorage.setItem("kingdom_insp_collapsed", state.kingdomInspCollapsed ? "1" : "0");
+      updateKingdomToggleLabel();
+    }
+
+    function updateKingdomToggleLabel() {
+      const txtEl = document.getElementById("kingdom-insp-toggle-text");
+      if (!txtEl) return;
+      const sel = kingdomDistrictsCache.find(d => d.id === state.kingdomSelectedProjectId);
+      if (state.kingdomInspCollapsed) {
+        txtEl.textContent = sel ? `展開 · ${sel.name}` : "展開面板";
+      } else {
+        txtEl.textContent = "收起面板";
+      }
+    }
+
     function renderKingdomView() {
       if (state.selectedProjectId !== KINGDOM_VIEW_ID) {
         if (kingdomRafId) {
@@ -7601,6 +7786,7 @@
         return;
       }
 
+      document.body.classList.toggle("kingdom-insp-collapsed", state.kingdomInspCollapsed);
       const districts = buildKingdomDistricts();
       kingdomDistrictsCache = districts;
       const stats = computeKingdomStats();
@@ -7610,6 +7796,7 @@
       if (!state.kingdomSelectedProjectId || !districts.some(d => d.id === state.kingdomSelectedProjectId)) {
         state.kingdomSelectedProjectId = districts[0]?.id || null;
       }
+      updateKingdomToggleLabel();
 
       // Draw roads from center to outer buildings + ring road
       const roadsLayer = document.getElementById("kingdom-roads-layer");
@@ -7629,15 +7816,17 @@
         roadsLayer.innerHTML = rHtml;
       }
 
-      // Draw buildings sorted by isometric Y depth
+      // Draw buildings sorted by isometric Y depth (outer positioning <g> separated from inner CSS-animated <g>!)
       const bLayer = document.getElementById("kingdom-buildings-layer");
       bLayer.innerHTML = "";
       const sorted = [...districts].sort((a, b) => a.y - b.y);
       for (const d of sorted) {
         const isSel = d.id === state.kingdomSelectedProjectId;
+        const posG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        posG.setAttribute("transform", `translate(${d.x}, ${d.y})`);
+
         const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
         g.setAttribute("class", `k-bldg-node${isSel ? " selected" : ""}${state.kingdomUpgradedProjectId === d.id ? " upgraded" : ""}`);
-        g.setAttribute("transform", `translate(${d.x}, ${d.y})`);
 
         const halo = isSel
           ? `<ellipse cx="0" cy="8" rx="52" ry="24" fill="none" stroke="${d.color}" stroke-width="1.6" opacity="0.72" />`
@@ -7655,9 +7844,13 @@
         g.addEventListener("click", () => {
           state.kingdomSelectedProjectId = d.id;
           state.kingdomUpgradedProjectId = null;
+          if (state.kingdomInspCollapsed) {
+            setKingdomInspCollapsed(false);
+          }
           renderKingdomView();
         });
-        bLayer.appendChild(g);
+        posG.appendChild(g);
+        bLayer.appendChild(posG);
       }
 
       // Render Right Inspector for Selected Building
@@ -7678,8 +7871,18 @@
             <div class="k-dist-eyebrow">${sel.name}</div>
             <div class="k-dist-title">${sel.buildingName}</div>
           </div>
-          <span class="k-tier-chip">Lv.${sel.tier} · ${KINGDOM_TIER_LABELS[sel.tier - 1]}</span>
+          <div class="k-dist-head-right">
+            <span class="k-tier-chip">Lv.${sel.tier} · ${KINGDOM_TIER_LABELS[sel.tier - 1]}</span>
+            <button class="k-insp-collapse-btn" type="button" title="收起右側面板" aria-label="收起右側面板">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 8h7M7.5 5l3 3-3 3M13 3.5v9"/>
+              </svg>
+            </button>
+          </div>
         `;
+        head.querySelector(".k-insp-collapse-btn").addEventListener("click", () => {
+          setKingdomInspCollapsed(true);
+        });
         inspEl.appendChild(head);
 
         const prog = document.createElement("div");
@@ -8034,6 +8237,10 @@
       state.selectMode = false;
       localStorage.setItem("selected_project_id", state.selectedProjectId);
       renderAll();
+    });
+
+    document.getElementById("kingdom-insp-toggle-btn").addEventListener("click", () => {
+      setKingdomInspCollapsed(!state.kingdomInspCollapsed);
     });
 
     document.getElementById("kingdom-quick-form").addEventListener("submit", async e => {
@@ -8433,8 +8640,14 @@
 
     // Auto-sync with Linear when returning to the app on iPhone / switching tabs
     function maybeAutoSyncOnResume() {
-      if (document.visibilityState === "visible" && getApiKey() && Date.now() - lastSyncAt > 15000) {
-        loadData();
+      if (document.visibilityState === "visible") {
+        if (state.selectedProjectId === KINGDOM_VIEW_ID && !kingdomRafId) {
+          kingdomLastFrame = performance.now();
+          kingdomRafId = requestAnimationFrame(tickKingdomSociety);
+        }
+        if (getApiKey() && Date.now() - lastSyncAt > 15000) {
+          loadData();
+        }
       }
     }
     document.addEventListener("visibilitychange", maybeAutoSyncOnResume);
