@@ -2540,7 +2540,14 @@
       align-items: center;
       justify-content: center;
       padding: 52px calc(var(--k-insp-w) + 28px) 52px 18px;
+      cursor: grab;
+      touch-action: pan-y;
       transition: padding-right 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .kingdom-stage-card.panning {
+      cursor: grabbing;
+      user-select: none;
     }
 
     body.kingdom-insp-collapsed .kingdom-stage-card,
@@ -2554,6 +2561,7 @@
       max-width: 1120px;
       max-height: 100%;
       display: block;
+      overflow: visible;
       user-select: none;
     }
 
@@ -2653,6 +2661,68 @@
       background: #30d158;
       box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.22);
       flex-shrink: 0;
+    }
+
+    .kingdom-zoom-controls {
+      position: absolute;
+      bottom: 16px;
+      right: calc(var(--k-insp-w) + 30px);
+      display: inline-flex;
+      align-items: center;
+      height: 32px;
+      padding: 2px;
+      border-radius: 999px;
+      background: var(--k-glass-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 0.5px solid var(--border-strong);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      z-index: 8;
+      transition: right 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    body.kingdom-insp-collapsed .kingdom-zoom-controls,
+    body.kingdom-mode.peek-open .kingdom-zoom-controls {
+      right: 18px;
+    }
+
+    .k-zoom-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-strong);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .k-zoom-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .k-zoom-pct {
+      min-width: 44px;
+      height: 26px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      padding: 0 6px;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .k-zoom-pct:hover {
+      background: var(--bg-hover);
+      color: var(--ink-strong);
     }
 
     .kingdom-inspector {
@@ -3056,6 +3126,22 @@
         height: 28px;
         padding: 0 10px;
         font-size: 11.5px;
+        max-width: calc(100% - 134px);
+      }
+      .kingdom-zoom-controls {
+        right: 10px !important;
+        bottom: 10px;
+        height: 28px;
+      }
+      .k-zoom-btn {
+        width: 24px;
+        height: 24px;
+      }
+      .k-zoom-pct {
+        min-width: 38px;
+        height: 24px;
+        font-size: 11px;
+        padding: 0 4px;
       }
       .kingdom-inspector {
         position: static;
@@ -3968,7 +4054,7 @@
 
         <!-- Apple Design Living Kingdom View (Real Linear Sync) -->
         <section class="kingdom-view" id="kingdom-view">
-          <div class="kingdom-stage-card">
+          <div class="kingdom-stage-card" id="kingdom-stage">
             <div class="kingdom-hud-top">
               <span>領地等級 <strong id="kingdom-lv">Lv.1</strong></span>
               <span class="kingdom-hud-sep"></span>
@@ -3983,7 +4069,7 @@
               <span id="kingdom-insp-toggle-text">展開清單</span>
             </button>
 
-            <svg class="kingdom-svg" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg">
+            <svg class="kingdom-svg" id="kingdom-svg" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <filter id="kSoftShadow" x="-20%" y="-20%" width="140%" height="140%">
                   <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000000" flood-opacity="0.14" />
@@ -3994,38 +4080,50 @@
                 </linearGradient>
               </defs>
 
-              <g filter="url(#kSoftShadow)">
-                <polygon points="88,338 500,556 500,592 106,370" style="fill: var(--k-island-edge-l)" />
-                <polygon points="912,338 500,556 500,592 894,370" style="fill: var(--k-island-edge-r)" />
-                <polygon points="500,120 912,338 500,556 88,338" fill="url(#kTerraceGrad)" style="stroke: var(--k-bldg-stroke)" stroke-width="1" />
+              <g id="kingdom-viewport">
+                <g filter="url(#kSoftShadow)">
+                  <polygon points="88,338 500,556 500,592 106,370" style="fill: var(--k-island-edge-l)" />
+                  <polygon points="912,338 500,556 500,592 894,370" style="fill: var(--k-island-edge-r)" />
+                  <polygon points="500,120 912,338 500,556 88,338" fill="url(#kTerraceGrad)" style="stroke: var(--k-bldg-stroke)" stroke-width="1" />
+                </g>
+
+                <polygon points="500,148 868,338 500,528 132,338" fill="none" style="stroke: var(--k-contour)" stroke-width="1" />
+                <polygon points="500,220 720,338 500,456 280,338" fill="none" style="stroke: var(--k-contour)" stroke-width="1" />
+
+                <ellipse cx="266" cy="364" rx="46" ry="22" style="fill: var(--k-water)" />
+                <ellipse class="k-ripple" cx="262" cy="364" rx="22" ry="10" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
+                <ellipse class="k-ripple r2" cx="272" cy="362" rx="18" ry="8" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="0.8" />
+
+                <g id="kingdom-roads-layer" style="stroke: var(--k-road)" stroke-width="4" stroke-linecap="round" fill="none"></g>
+
+                <g opacity="0.88">
+                  <g transform="translate(388, 188)"><g class="k-tree"><circle cx="0" cy="-10" r="8" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-8" r="6" style="fill: var(--k-tree-d)"/></g></g>
+                  <g transform="translate(612, 190)"><g class="k-tree t2"><circle cx="0" cy="-10" r="8" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-8" r="6" style="fill: var(--k-tree-d)"/></g></g>
+                  <g transform="translate(182, 338)"><g class="k-tree t3"><circle cx="0" cy="-9" r="7" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="5.5" style="fill: var(--k-tree-d)"/></g></g>
+                  <g transform="translate(818, 338)"><g class="k-tree"><circle cx="0" cy="-9" r="7" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="5.5" style="fill: var(--k-tree-d)"/></g></g>
+                  <g transform="translate(390, 484)"><g class="k-tree t2"><circle cx="0" cy="-9" r="7.5" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="6" style="fill: var(--k-tree-d)"/></g></g>
+                  <g transform="translate(614, 482)"><g class="k-tree t3"><circle cx="0" cy="-9" r="7.5" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="6" style="fill: var(--k-tree-d)"/></g></g>
+                </g>
+
+                <g id="kingdom-buildings-layer"></g>
+                <g id="kingdom-citizens-layer"></g>
+                <g id="kingdom-birds-layer" opacity="0.45"></g>
               </g>
-
-              <polygon points="500,148 868,338 500,528 132,338" fill="none" style="stroke: var(--k-contour)" stroke-width="1" />
-              <polygon points="500,220 720,338 500,456 280,338" fill="none" style="stroke: var(--k-contour)" stroke-width="1" />
-
-              <ellipse cx="266" cy="364" rx="46" ry="22" style="fill: var(--k-water)" />
-              <ellipse class="k-ripple" cx="262" cy="364" rx="22" ry="10" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
-              <ellipse class="k-ripple r2" cx="272" cy="362" rx="18" ry="8" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="0.8" />
-
-              <g id="kingdom-roads-layer" style="stroke: var(--k-road)" stroke-width="4" stroke-linecap="round" fill="none"></g>
-
-              <g opacity="0.88">
-                <g transform="translate(388, 188)"><g class="k-tree"><circle cx="0" cy="-10" r="8" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-8" r="6" style="fill: var(--k-tree-d)"/></g></g>
-                <g transform="translate(612, 190)"><g class="k-tree t2"><circle cx="0" cy="-10" r="8" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-8" r="6" style="fill: var(--k-tree-d)"/></g></g>
-                <g transform="translate(182, 338)"><g class="k-tree t3"><circle cx="0" cy="-9" r="7" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="5.5" style="fill: var(--k-tree-d)"/></g></g>
-                <g transform="translate(818, 338)"><g class="k-tree"><circle cx="0" cy="-9" r="7" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="5.5" style="fill: var(--k-tree-d)"/></g></g>
-                <g transform="translate(390, 484)"><g class="k-tree t2"><circle cx="0" cy="-9" r="7.5" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="6" style="fill: var(--k-tree-d)"/></g></g>
-                <g transform="translate(614, 482)"><g class="k-tree t3"><circle cx="0" cy="-9" r="7.5" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="6" style="fill: var(--k-tree-d)"/></g></g>
-              </g>
-
-              <g id="kingdom-buildings-layer"></g>
-              <g id="kingdom-citizens-layer"></g>
-              <g id="kingdom-birds-layer" opacity="0.45"></g>
             </svg>
 
             <div class="kingdom-ticker">
               <span class="kingdom-live-dot"></span>
               <span id="kingdom-ticker-text">領地運作中...</span>
+            </div>
+
+            <div class="kingdom-zoom-controls" aria-label="地圖縮放控制">
+              <button class="k-zoom-btn" type="button" id="kingdom-zoom-out" title="縮小地圖 (-)" aria-label="縮小地圖">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 8h9"/></svg>
+              </button>
+              <button class="k-zoom-pct" type="button" id="kingdom-zoom-reset" title="重設視角 (100%)">100%</button>
+              <button class="k-zoom-btn" type="button" id="kingdom-zoom-in" title="放大地圖 (+)" aria-label="放大地圖">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3.5v9M3.5 8h9"/></svg>
+              </button>
             </div>
           </div>
 
@@ -7842,6 +7940,7 @@
         `;
         g.innerHTML = halo + renderKingdomBuildingArt(d) + label;
         g.addEventListener("click", () => {
+          if (Date.now() < kingdomSuppressClickUntil) return;
           state.kingdomSelectedProjectId = d.id;
           state.kingdomUpgradedProjectId = null;
           if (state.kingdomInspCollapsed) {
@@ -8111,6 +8210,10 @@
             gesture = null;
             return;
           }
+          if (e.target.closest("#kingdom-stage") && t.clientX > 28) {
+            gesture = null;
+            return;
+          }
         }
 
         gesture = {
@@ -8242,6 +8345,277 @@
     document.getElementById("kingdom-insp-toggle-btn").addEventListener("click", () => {
       setKingdomInspCollapsed(!state.kingdomInspCollapsed);
     });
+
+    // Vector Zoom & Pan Camera for Living Kingdom Map (Wheel / Trackpad Pinch / Drag Pan / Touch Pinch / Buttons)
+    let kingdomSuppressClickUntil = 0;
+    const kingdomCam = { scale: 1, tx: 0, ty: 0, animRaf: null };
+    const KINGDOM_MIN_SCALE = 0.65;
+    const KINGDOM_MAX_SCALE = 2.8;
+
+    (function initKingdomZoomPan() {
+      const stageEl = document.getElementById("kingdom-stage");
+      const svgEl = document.getElementById("kingdom-svg");
+      const vpEl = document.getElementById("kingdom-viewport");
+      const pctEl = document.getElementById("kingdom-zoom-reset");
+      const inBtn = document.getElementById("kingdom-zoom-in");
+      const outBtn = document.getElementById("kingdom-zoom-out");
+      if (!stageEl || !svgEl || !vpEl) return;
+
+      const isHudTarget = el =>
+        Boolean(el && el.closest(".kingdom-hud-top, .kingdom-insp-toggle, .kingdom-ticker, .kingdom-zoom-controls"));
+
+      function clientToSvg(clientX, clientY) {
+        const pt = svgEl.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const ctm = svgEl.getScreenCTM();
+        if (!ctm) return { x: 500, y: 338 };
+        const p = pt.matrixTransform(ctm.inverse());
+        return { x: p.x, y: p.y };
+      }
+
+      function clampCam() {
+        kingdomCam.scale = Math.max(KINGDOM_MIN_SCALE, Math.min(KINGDOM_MAX_SCALE, kingdomCam.scale));
+        const maxOffX = Math.max(180, 420 * kingdomCam.scale);
+        const maxOffY = Math.max(140, 290 * kingdomCam.scale);
+        const cx = 500 * kingdomCam.scale + kingdomCam.tx;
+        const cy = 338 * kingdomCam.scale + kingdomCam.ty;
+        const clampedCx = Math.max(500 - maxOffX, Math.min(500 + maxOffX, cx));
+        const clampedCy = Math.max(338 - maxOffY, Math.min(338 + maxOffY, cy));
+        kingdomCam.tx = clampedCx - 500 * kingdomCam.scale;
+        kingdomCam.ty = clampedCy - 338 * kingdomCam.scale;
+      }
+
+      function applyCam() {
+        clampCam();
+        vpEl.setAttribute(
+          "transform",
+          `translate(${kingdomCam.tx.toFixed(2)}, ${kingdomCam.ty.toFixed(2)}) scale(${kingdomCam.scale.toFixed(4)})`
+        );
+        if (pctEl) pctEl.textContent = `${Math.round(kingdomCam.scale * 100)}%`;
+      }
+
+      function stopCamAnim() {
+        if (kingdomCam.animRaf) {
+          cancelAnimationFrame(kingdomCam.animRaf);
+          kingdomCam.animRaf = null;
+        }
+      }
+
+      function animateCamTo(targetScale, targetTx, targetTy, duration = 220) {
+        stopCamAnim();
+        const s0 = kingdomCam.scale;
+        const x0 = kingdomCam.tx;
+        const y0 = kingdomCam.ty;
+        const start = performance.now();
+        const step = now => {
+          const t = Math.min(1, (now - start) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          kingdomCam.scale = s0 + (targetScale - s0) * ease;
+          kingdomCam.tx = x0 + (targetTx - x0) * ease;
+          kingdomCam.ty = y0 + (targetTy - y0) * ease;
+          applyCam();
+          if (t < 1) {
+            kingdomCam.animRaf = requestAnimationFrame(step);
+          } else {
+            kingdomCam.animRaf = null;
+          }
+        };
+        kingdomCam.animRaf = requestAnimationFrame(step);
+      }
+
+      function zoomAroundSvgPoint(nextScale, px, py, animated = false) {
+        const clampedScale = Math.max(KINGDOM_MIN_SCALE, Math.min(KINGDOM_MAX_SCALE, nextScale));
+        const wx = (px - kingdomCam.tx) / kingdomCam.scale;
+        const wy = (py - kingdomCam.ty) / kingdomCam.scale;
+        const nextTx = px - wx * clampedScale;
+        const nextTy = py - wy * clampedScale;
+        if (animated) {
+          animateCamTo(clampedScale, nextTx, nextTy);
+        } else {
+          stopCamAnim();
+          kingdomCam.scale = clampedScale;
+          kingdomCam.tx = nextTx;
+          kingdomCam.ty = nextTy;
+          applyCam();
+        }
+      }
+
+      // Mouse wheel & Mac trackpad pinch-to-zoom
+      stageEl.addEventListener("wheel", e => {
+        if (state.selectedProjectId !== KINGDOM_VIEW_ID || isHudTarget(e.target)) return;
+        e.preventDefault();
+        const p = clientToSvg(e.clientX, e.clientY);
+        const sensitivity = e.ctrlKey ? 0.01 : 0.0022;
+        const factor = Math.exp(-e.deltaY * sensitivity);
+        zoomAroundSvgPoint(kingdomCam.scale * factor, p.x, p.y, false);
+      }, { passive: false });
+
+      // Mouse drag to pan
+      let mousePan = null;
+      stageEl.addEventListener("mousedown", e => {
+        if (e.button !== 0 || isHudTarget(e.target)) return;
+        stopCamAnim();
+        mousePan = {
+          startX: e.clientX,
+          startY: e.clientY,
+          lastSvg: clientToSvg(e.clientX, e.clientY),
+          moved: false
+        };
+      });
+
+      window.addEventListener("mousemove", e => {
+        if (!mousePan) return;
+        const dist = Math.hypot(e.clientX - mousePan.startX, e.clientY - mousePan.startY);
+        if (!mousePan.moved && dist > 5) {
+          mousePan.moved = true;
+          stageEl.classList.add("panning");
+        }
+        if (mousePan.moved) {
+          const cur = clientToSvg(e.clientX, e.clientY);
+          kingdomCam.tx += cur.x - mousePan.lastSvg.x;
+          kingdomCam.ty += cur.y - mousePan.lastSvg.y;
+          mousePan.lastSvg = cur;
+          applyCam();
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!mousePan) return;
+        if (mousePan.moved) {
+          kingdomSuppressClickUntil = Date.now() + 120;
+        }
+        stageEl.classList.remove("panning");
+        mousePan = null;
+      });
+
+      // Double-click empty map canvas to zoom in or reset to 100%
+      stageEl.addEventListener("dblclick", e => {
+        if (isHudTarget(e.target) || e.target.closest(".k-bldg-node")) return;
+        if (kingdomCam.scale > 1.08) {
+          animateCamTo(1, 0, 0);
+        } else {
+          const p = clientToSvg(e.clientX, e.clientY);
+          zoomAroundSvgPoint(1.65, p.x, p.y, true);
+        }
+      });
+
+      // Touch pinch-to-zoom & drag-to-pan (mobile / iPad)
+      let touchState = null;
+      stageEl.addEventListener("touchstart", e => {
+        if (isHudTarget(e.target)) return;
+        stopCamAnim();
+        if (e.touches.length === 2) {
+          const [t1, t2] = e.touches;
+          const mid = clientToSvg((t1.clientX + t2.clientX) / 2, (t1.clientY + t2.clientY) / 2);
+          touchState = {
+            mode: "pinch",
+            dist: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1,
+            lastMid: mid
+          };
+        } else if (e.touches.length === 1) {
+          const t = e.touches[0];
+          touchState = {
+            mode: "pan",
+            startX: t.clientX,
+            startY: t.clientY,
+            lastSvg: clientToSvg(t.clientX, t.clientY),
+            moved: false,
+            locked: null
+          };
+        }
+      }, { passive: true });
+
+      stageEl.addEventListener("touchmove", e => {
+        if (!touchState) return;
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          const [t1, t2] = e.touches;
+          const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1;
+          const mid = clientToSvg((t1.clientX + t2.clientX) / 2, (t1.clientY + t2.clientY) / 2);
+          if (touchState.mode !== "pinch") {
+            touchState = { mode: "pinch", dist, lastMid: mid };
+            return;
+          }
+          const ratio = dist / touchState.dist;
+          kingdomCam.tx += mid.x - touchState.lastMid.x;
+          kingdomCam.ty += mid.y - touchState.lastMid.y;
+          zoomAroundSvgPoint(kingdomCam.scale * ratio, mid.x, mid.y, false);
+          touchState.dist = dist;
+          touchState.lastMid = mid;
+        } else if (e.touches.length === 1 && touchState.mode === "pan") {
+          const t = e.touches[0];
+          const dx = t.clientX - touchState.startX;
+          const dy = t.clientY - touchState.startY;
+          if (!touchState.locked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+            // When unzoomed on mobile, vertical swipe scrolls page; horizontal or zoomed pans map
+            if (isMobileViewport() && kingdomCam.scale <= 1.03 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+              touchState.locked = "scroll";
+            } else {
+              touchState.locked = "pan";
+            }
+          }
+          if (touchState.locked === "pan") {
+            e.preventDefault();
+            touchState.moved = true;
+            const cur = clientToSvg(t.clientX, t.clientY);
+            kingdomCam.tx += cur.x - touchState.lastSvg.x;
+            kingdomCam.ty += cur.y - touchState.lastSvg.y;
+            touchState.lastSvg = cur;
+            applyCam();
+          }
+        }
+      }, { passive: false });
+
+      stageEl.addEventListener("touchend", e => {
+        if (touchState && (touchState.moved || touchState.mode === "pinch")) {
+          kingdomSuppressClickUntil = Date.now() + 140;
+        }
+        if (e.touches.length === 0) {
+          touchState = null;
+        } else if (e.touches.length === 1) {
+          const t = e.touches[0];
+          touchState = {
+            mode: "pan",
+            startX: t.clientX,
+            startY: t.clientY,
+            lastSvg: clientToSvg(t.clientX, t.clientY),
+            moved: true,
+            locked: "pan"
+          };
+        }
+      }, { passive: true });
+
+      // Toolbar Zoom Buttons (+ / - / 100% Reset)
+      inBtn.addEventListener("click", () => {
+        zoomAroundSvgPoint(kingdomCam.scale * 1.28, 500, 338, true);
+      });
+      outBtn.addEventListener("click", () => {
+        zoomAroundSvgPoint(kingdomCam.scale / 1.28, 500, 338, true);
+      });
+      pctEl.addEventListener("click", () => {
+        animateCamTo(1, 0, 0);
+      });
+
+      // Keyboard shortcuts (+ / - / 0) while viewing Kingdom
+      document.addEventListener("keydown", e => {
+        if (state.selectedProjectId !== KINGDOM_VIEW_ID) return;
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag === "input" || tag === "textarea" || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "+" || e.key === "=") {
+          e.preventDefault();
+          zoomAroundSvgPoint(kingdomCam.scale * 1.25, 500, 338, true);
+        } else if (e.key === "-") {
+          e.preventDefault();
+          zoomAroundSvgPoint(kingdomCam.scale / 1.25, 500, 338, true);
+        } else if (e.key === "0") {
+          e.preventDefault();
+          animateCamTo(1, 0, 0);
+        }
+      });
+
+      applyCam();
+    })();
 
     document.getElementById("kingdom-quick-form").addEventListener("submit", async e => {
       e.preventDefault();
