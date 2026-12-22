@@ -70,6 +70,29 @@
       --due-normal-bg: #f1f1ef;
       --due-normal-ink: #5a5955;
 
+      /* Apple Design Living Kingdom Architectural Materials (Light Porcelain) */
+      --k-canvas-bg: #eef0f4;
+      --k-canvas-radial: #f8f9fb;
+      --k-island-top: #fafbfc;
+      --k-island-top-2: #f1f3f6;
+      --k-island-edge-l: #dfe3ea;
+      --k-island-edge-r: #cfd5df;
+      --k-contour: rgba(0, 0, 0, 0.055);
+      --k-road: #e2e5ec;
+      --k-tree-l: #cdd7ce;
+      --k-tree-d: #b6c4b8;
+      --k-water: #dceaf5;
+      --k-bldg-l: #ffffff;
+      --k-bldg-r: #e6e9ef;
+      --k-bldg-t: #f7f8fa;
+      --k-bldg-stroke: rgba(0, 0, 0, 0.09);
+      --k-win: #b8c4d4;
+      --k-win-lit: #ffd166;
+      --k-shadow: rgba(25, 32, 48, 0.11);
+      --k-label-bg: rgba(255, 255, 255, 0.9);
+      --k-label-border: rgba(0, 0, 0, 0.08);
+      --k-glass-bg: rgba(255, 255, 255, 0.8);
+
       --shadow-pill: 0 2px 14px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.06);
       --shadow-popover: 0 8px 28px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06);
       --shadow-peek: -12px 0 36px rgba(0, 0, 0, 0.08);
@@ -125,6 +148,28 @@
         --due-normal-bg: #2c2c2c;
         --due-normal-ink: #c7c7c5;
 
+        --k-canvas-bg: #141416;
+        --k-canvas-radial: #1e1e22;
+        --k-island-top: #26262a;
+        --k-island-top-2: #1f1f23;
+        --k-island-edge-l: #1a1a1d;
+        --k-island-edge-r: #121214;
+        --k-contour: rgba(255, 255, 255, 0.055);
+        --k-road: #323238;
+        --k-tree-l: #354038;
+        --k-tree-d: #29332c;
+        --k-water: #1f2e3a;
+        --k-bldg-l: #3a3a40;
+        --k-bldg-r: #2c2c31;
+        --k-bldg-t: #46464d;
+        --k-bldg-stroke: rgba(255, 255, 255, 0.11);
+        --k-win: #1c1c20;
+        --k-win-lit: #ffd60a;
+        --k-shadow: rgba(0, 0, 0, 0.46);
+        --k-label-bg: rgba(34, 34, 38, 0.9);
+        --k-label-border: rgba(255, 255, 255, 0.12);
+        --k-glass-bg: rgba(32, 32, 36, 0.82);
+
         --shadow-pill: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
         --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.09);
         --shadow-peek: -12px 0 40px rgba(0, 0, 0, 0.45);
@@ -178,6 +223,28 @@
       --due-soon-ink: #7bb8ff;
       --due-normal-bg: #2c2c2c;
       --due-normal-ink: #c7c7c5;
+
+      --k-canvas-bg: #141416;
+      --k-canvas-radial: #1e1e22;
+      --k-island-top: #26262a;
+      --k-island-top-2: #1f1f23;
+      --k-island-edge-l: #1a1a1d;
+      --k-island-edge-r: #121214;
+      --k-contour: rgba(255, 255, 255, 0.055);
+      --k-road: #323238;
+      --k-tree-l: #354038;
+      --k-tree-d: #29332c;
+      --k-water: #1f2e3a;
+      --k-bldg-l: #3a3a40;
+      --k-bldg-r: #2c2c31;
+      --k-bldg-t: #46464d;
+      --k-bldg-stroke: rgba(255, 255, 255, 0.11);
+      --k-win: #1c1c20;
+      --k-win-lit: #ffd60a;
+      --k-shadow: rgba(0, 0, 0, 0.46);
+      --k-label-bg: rgba(34, 34, 38, 0.9);
+      --k-label-border: rgba(255, 255, 255, 0.12);
+      --k-glass-bg: rgba(32, 32, 36, 0.82);
 
       --shadow-pill: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.08);
       --shadow-popover: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.09);
@@ -2382,6 +2449,491 @@
       }
     }
 
+    /* ================= 4. Apple Design Living Kingdom View ================= */
+    .kingdom-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }
+
+    .kingdom-toggle-btn:hover {
+      background: var(--bg-hover);
+      color: var(--ink-strong);
+    }
+
+    .kingdom-toggle-btn.active {
+      background: color-mix(in srgb, var(--blue) 14%, var(--bg-subtle));
+      border-color: color-mix(in srgb, var(--blue) 42%, var(--border));
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .kingdom-view {
+      display: none;
+    }
+
+    body.kingdom-mode #quick-add-form,
+    body.kingdom-mode .view-bar,
+    body.kingdom-mode #label-bar,
+    body.kingdom-mode .db-table-wrap {
+      display: none !important;
+    }
+
+    body.kingdom-mode .page-container {
+      max-width: 1240px;
+      padding: 18px clamp(14px, 2.6vw, 28px) 36px;
+    }
+
+    body.kingdom-mode .kingdom-view {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, 368px);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    body.kingdom-mode.peek-open .kingdom-view {
+      grid-template-columns: 1fr;
+    }
+
+    .kingdom-stage-card {
+      position: relative;
+      border-radius: 22px;
+      background: radial-gradient(circle at 46% 36%, var(--k-canvas-radial) 0%, var(--k-canvas-bg) 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 520px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+    }
+
+    .kingdom-svg {
+      width: 100%;
+      height: auto;
+      max-height: 580px;
+      display: block;
+      user-select: none;
+    }
+
+    .kingdom-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--k-glass-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 0.5px solid var(--border-strong);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      z-index: 5;
+    }
+
+    .kingdom-hud-top strong {
+      color: var(--ink-strong);
+      font-weight: 600;
+    }
+
+    .kingdom-hud-sep {
+      width: 1px;
+      height: 12px;
+      background: var(--border-strong);
+    }
+
+    .kingdom-ticker {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--k-glass-bg);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 0.5px solid var(--border-strong);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      max-width: calc(100% - 28px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 5;
+    }
+
+    .kingdom-ticker strong {
+      color: var(--ink-strong);
+      font-weight: 600;
+    }
+
+    .kingdom-live-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.22);
+      flex-shrink: 0;
+    }
+
+    .kingdom-inspector {
+      border-radius: 22px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 520px;
+      max-height: 640px;
+    }
+
+    .kingdom-insp-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .k-dist-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .k-dist-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--k-accent, var(--blue));
+      margin-bottom: 2px;
+    }
+
+    .k-dist-title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-strong);
+      line-height: 1.2;
+    }
+
+    .k-tier-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-strong);
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .k-prog-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .k-prog-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .k-prog-top strong { color: var(--ink-strong); }
+
+    .k-prog-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .k-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--k-accent, var(--blue));
+      transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .k-tier-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .k-tier-step {
+      font-size: 11px;
+      text-align: center;
+      padding: 4px 2px;
+      border-radius: 7px;
+      color: var(--ink-faint);
+    }
+
+    .k-tier-step.active {
+      background: var(--bg-elevated);
+      color: var(--ink-strong);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .k-tasks-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .k-goto-btn {
+      border: none;
+      background: transparent;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .k-goto-btn:hover { text-decoration: underline; }
+
+    .k-rem-list {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .k-rem-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .k-rem-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 42px;
+      right: 12px;
+      bottom: 0;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .k-rem-row:hover { background: var(--bg-hover); }
+
+    .k-rem-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-faint);
+      background: transparent;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      cursor: pointer;
+      padding: 0;
+      color: #ffffff;
+      transition: all 0.16s ease;
+    }
+
+    .k-rem-row.progress .k-rem-check {
+      border-color: #ff9500;
+      background: rgba(255, 149, 0, 0.16);
+    }
+
+    .k-rem-row.progress .k-rem-check::after {
+      content: "";
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: #ff9500;
+    }
+
+    .k-rem-row.closed .k-rem-check {
+      border-color: var(--k-accent, var(--blue));
+      background: var(--k-accent, var(--blue));
+    }
+
+    .k-rem-body { flex: 1; min-width: 0; }
+
+    .k-rem-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-strong);
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    .k-rem-row.closed .k-rem-title {
+      color: var(--ink-faint);
+      text-decoration: line-through;
+    }
+
+    .k-rem-sub {
+      font-size: 11.5px;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+
+    .k-rem-row.progress .k-rem-sub { color: #f6b365; font-weight: 500; }
+
+    .k-insp-footer {
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .k-quick-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 5px 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .k-quick-form:focus-within {
+      border-color: var(--blue);
+      background: var(--bg-canvas);
+    }
+
+    .k-quick-form input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--ink-strong);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .k-quick-submit {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--blue);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Kingdom SVG Motion */
+    .k-bldg-node {
+      cursor: pointer;
+      transition: transform 0.34s cubic-bezier(0.25, 1, 0.5, 1);
+      transform-box: fill-box;
+      transform-origin: center bottom;
+    }
+
+    .k-bldg-node:hover { transform: translateY(-4px); }
+    .k-bldg-node.selected { transform: translateY(-6px); }
+    .k-bldg-node.upgraded { animation: kAppleRise 0.52s cubic-bezier(0.25, 1, 0.5, 1); }
+
+    @keyframes kAppleRise {
+      0% { transform: translateY(2px) scale(0.96); }
+      50% { transform: translateY(-10px) scale(1.03); }
+      100% { transform: translateY(-6px) scale(1); }
+    }
+
+    @keyframes kSoftPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.92; }
+    }
+
+    @keyframes kRipple {
+      0% { transform: scale(0.45); opacity: 0.48; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+
+    @keyframes kTreeSway {
+      0%, 100% { transform: rotate(-1.4deg); }
+      50% { transform: rotate(1.4deg); }
+    }
+
+    @keyframes kWisp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0.45; }
+      100% { transform: translateY(-16px) scale(1.55); opacity: 0; }
+    }
+
+    .k-beacon { animation: kSoftPulse 2.4s ease-in-out infinite; }
+    .k-win-work { animation: kSoftPulse 2.2s ease-in-out infinite; }
+    .k-ripple { transform-box: fill-box; transform-origin: center; animation: kRipple 4.4s ease-out infinite; }
+    .k-ripple.r2 { animation-delay: 2.2s; }
+    .k-tree { transform-box: fill-box; transform-origin: center bottom; animation: kTreeSway 5.5s ease-in-out infinite; }
+    .k-tree.t2 { animation-delay: 1.7s; animation-duration: 6.2s; }
+    .k-tree.t3 { animation-delay: 3.1s; animation-duration: 5.1s; }
+    .k-wisp { transform-box: fill-box; transform-origin: center; animation: kWisp 2.8s ease-out infinite; }
+    .k-wisp.w2 { animation-delay: 1.4s; }
+
+    @media (max-width: 960px) {
+      body.kingdom-mode .kingdom-view {
+        grid-template-columns: 1fr;
+      }
+      .kingdom-stage-card {
+        min-height: 310px;
+      }
+      .kingdom-inspector {
+        min-height: 0;
+        max-height: none;
+      }
+      .k-quick-form input {
+        font-size: 16px !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .kingdom-toggle-btn span { display: none; }
+      .kingdom-toggle-btn { padding: 0 9px; }
+      body.kingdom-mode .page-container {
+        padding: 12px 12px calc(36px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
     /* ================= iPhone & Mobile Purpose-Built Native App Layout ================= */
     @media (max-width: 768px) {
       /* 1. Off-Canvas Sidebar Drawer with Zero-Overlap Edit Mode */
@@ -3169,6 +3721,13 @@
 
       <div class="topbar-right">
         <div class="hero-meta" id="hero-meta"></div>
+        <button class="kingdom-toggle-btn" type="button" id="kingdom-toggle-btn" title="切換個人虛擬王國">
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 2.5L17 6.5V13.5L10 17.5L3 13.5V6.5L10 2.5Z"/>
+            <path d="M10 10L17 6.5M10 10L3 6.5M10 10V17.5"/>
+          </svg>
+          <span id="kingdom-toggle-text">生活領地</span>
+        </button>
         <span class="sync-text" id="sync-status">同步中...</span>
         <button class="icon-btn" type="button" id="refresh-btn" title="重新整理同步">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -3253,6 +3812,76 @@
         <div class="db-table-wrap">
           <div class="db-grid" id="db-grid"></div>
         </div>
+
+        <!-- Apple Design Living Kingdom View (Real Linear Sync) -->
+        <section class="kingdom-view" id="kingdom-view">
+          <div class="kingdom-stage-card">
+            <div class="kingdom-hud-top">
+              <span>領地等級 <strong id="kingdom-lv">Lv.1</strong></span>
+              <span class="kingdom-hud-sep"></span>
+              <span><strong id="kingdom-done-count">0</strong> 項已築成</span>
+            </div>
+
+            <svg class="kingdom-svg" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="kSoftShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#000000" flood-opacity="0.14" />
+                </filter>
+                <linearGradient id="kTerraceGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" style="stop-color: var(--k-island-top)" />
+                  <stop offset="100%" style="stop-color: var(--k-island-top-2)" />
+                </linearGradient>
+              </defs>
+
+              <g filter="url(#kSoftShadow)">
+                <polygon points="88,338 500,556 500,592 106,370" style="fill: var(--k-island-edge-l)" />
+                <polygon points="912,338 500,556 500,592 894,370" style="fill: var(--k-island-edge-r)" />
+                <polygon points="500,120 912,338 500,556 88,338" fill="url(#kTerraceGrad)" style="stroke: var(--k-bldg-stroke)" stroke-width="1" />
+              </g>
+
+              <polygon points="500,148 868,338 500,528 132,338" fill="none" style="stroke: var(--k-contour)" stroke-width="1" />
+              <polygon points="500,220 720,338 500,456 280,338" fill="none" style="stroke: var(--k-contour)" stroke-width="1" />
+
+              <ellipse cx="266" cy="364" rx="46" ry="22" style="fill: var(--k-water)" />
+              <ellipse class="k-ripple" cx="262" cy="364" rx="22" ry="10" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.9" />
+              <ellipse class="k-ripple r2" cx="272" cy="362" rx="18" ry="8" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="0.8" />
+
+              <g id="kingdom-roads-layer" style="stroke: var(--k-road)" stroke-width="4" stroke-linecap="round" fill="none"></g>
+
+              <g opacity="0.88">
+                <g transform="translate(388, 188)"><g class="k-tree"><circle cx="0" cy="-10" r="8" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-8" r="6" style="fill: var(--k-tree-d)"/></g></g>
+                <g transform="translate(612, 190)"><g class="k-tree t2"><circle cx="0" cy="-10" r="8" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-8" r="6" style="fill: var(--k-tree-d)"/></g></g>
+                <g transform="translate(182, 338)"><g class="k-tree t3"><circle cx="0" cy="-9" r="7" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="5.5" style="fill: var(--k-tree-d)"/></g></g>
+                <g transform="translate(818, 338)"><g class="k-tree"><circle cx="0" cy="-9" r="7" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="5.5" style="fill: var(--k-tree-d)"/></g></g>
+                <g transform="translate(390, 484)"><g class="k-tree t2"><circle cx="0" cy="-9" r="7.5" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="6" style="fill: var(--k-tree-d)"/></g></g>
+                <g transform="translate(614, 482)"><g class="k-tree t3"><circle cx="0" cy="-9" r="7.5" style="fill: var(--k-tree-l)"/><circle cx="3" cy="-7" r="6" style="fill: var(--k-tree-d)"/></g></g>
+              </g>
+
+              <g id="kingdom-buildings-layer"></g>
+              <g id="kingdom-citizens-layer"></g>
+              <g id="kingdom-birds-layer" opacity="0.45"></g>
+            </svg>
+
+            <div class="kingdom-ticker">
+              <span class="kingdom-live-dot"></span>
+              <span id="kingdom-ticker-text">領地運作中...</span>
+            </div>
+          </div>
+
+          <div class="kingdom-inspector">
+            <div class="kingdom-insp-scroll" id="kingdom-inspector-content"></div>
+            <div class="k-insp-footer">
+              <form class="k-quick-form" id="kingdom-quick-form">
+                <input type="text" id="kingdom-quick-input" placeholder="新增任務..." autocomplete="off" />
+                <button class="k-quick-submit" type="submit" aria-label="新增任務">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M8 3.5V12.5M3.5 8H12.5"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -3391,6 +4020,7 @@
       return (localStorage.getItem("linear_team_id") || DEFAULT_TEAM_ID).trim();
     }
     const ALL_PROJECTS_ID = "__ALL__";
+    const KINGDOM_VIEW_ID = "__KINGDOM__";
     const PROJECT_COLORS = ["#26B5CE", "#EB5757", "#BB87FC", "#F2C94C", "#4EA7FC", "#27AE60"];
     const LABEL_COLORS = ["#26B5CE", "#EB5757", "#BB87FC", "#F2C94C", "#4EA7FC", "#27AE60", "#F2994A", "#EB5783"];
 
@@ -3500,6 +4130,9 @@
       descDirty: false,
       selectMode: false,
       sidebarEditing: false,
+      kingdomSelectedProjectId: null,
+      lastNonKingdomProjectId: ALL_PROJECTS_ID,
+      kingdomUpgradedProjectId: null,
       checkedIssueIds: new Set()
     };
 
@@ -4424,6 +5057,8 @@
         popoverBackdropEl.contains(e.target) ||
         e.target.closest(".db-row") ||
         e.target.closest(".db-cell") ||
+        e.target.closest(".k-rem-row") ||
+        e.target.closest(".k-bldg-node") ||
         e.target.closest("#select-mode-btn") ||
         e.target.closest("#select-all-btn") ||
         e.target.closest("#batch-delete-btn")
@@ -4591,11 +5226,15 @@
 
         const validProject =
           state.selectedProjectId === ALL_PROJECTS_ID ||
+          state.selectedProjectId === KINGDOM_VIEW_ID ||
           state.projects.some(p => p.id === state.selectedProjectId);
         if (!validProject) {
           state.selectedProjectId = state.projects[0]?.id || ALL_PROJECTS_ID;
         }
-        if (localStorage.getItem("expanded_project_ids") === null && state.selectedProjectId && state.selectedProjectId !== ALL_PROJECTS_ID) {
+        if (state.selectedProjectId !== KINGDOM_VIEW_ID) {
+          state.lastNonKingdomProjectId = state.selectedProjectId;
+        }
+        if (localStorage.getItem("expanded_project_ids") === null && state.selectedProjectId && state.selectedProjectId !== ALL_PROJECTS_ID && state.selectedProjectId !== KINGDOM_VIEW_ID) {
           state.expandedProjectIds.add(state.selectedProjectId);
           saveExpandedProjects();
         }
@@ -4982,14 +5621,15 @@
       }
     }
 
-    async function createIssue(title, priorityOverride = null) {
+    async function createIssue(title, priorityOverride = null, projectIdOverride = null) {
       const trimmed = title.trim();
       if (!trimmed || !state.workflowStates.todo) return;
 
-      const targetProjectId =
-        state.selectedProjectId === ALL_PROJECTS_ID
+      const targetProjectId = projectIdOverride || (
+        state.selectedProjectId === ALL_PROJECTS_ID || state.selectedProjectId === KINGDOM_VIEW_ID
           ? (state.quickAddProjectId || state.projects[0]?.id)
-          : state.selectedProjectId;
+          : state.selectedProjectId
+      );
       if (!targetProjectId) return;
 
       const priority = priorityOverride !== null ? priorityOverride : state.quickAddPriority;
@@ -5460,6 +6100,7 @@
       allBtn.append(allSpacer, allIcon, allLabel, allCount);
       allBtn.addEventListener("click", () => {
         state.selectedProjectId = ALL_PROJECTS_ID;
+        state.lastNonKingdomProjectId = ALL_PROJECTS_ID;
         state.checkedIssueIds.clear();
         state.selectMode = false;
         state.labelFilter = null;
@@ -5469,6 +6110,41 @@
         renderAll();
       });
       listEl.appendChild(allBtn);
+
+      // Living Kingdom View Nav Item
+      const kStats = computeKingdomStats();
+      const kBtn = document.createElement("button");
+      kBtn.type = "button";
+      kBtn.className = "nav-item" + (state.selectedProjectId === KINGDOM_VIEW_ID ? " active" : "");
+
+      const kSpacer = document.createElement("span");
+      kSpacer.className = "nav-chevron";
+      kSpacer.style.visibility = "hidden";
+      const kIcon = document.createElement("span");
+      kIcon.className = "nav-icon";
+      kIcon.style.setProperty("--icon-color", "#4EA7FC");
+      kIcon.innerHTML = `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5L17 6.5V13.5L10 17.5L3 13.5V6.5L10 2.5Z"/><path d="M10 10L17 6.5M10 10L3 6.5M10 10V17.5"/></svg>`;
+      const kLabel = document.createElement("span");
+      kLabel.className = "nav-label";
+      kLabel.textContent = "生活領地";
+      const kLevel = document.createElement("span");
+      kLevel.className = "nav-count";
+      kLevel.textContent = `Lv.${kStats.level}`;
+
+      kBtn.append(kSpacer, kIcon, kLabel, kLevel);
+      kBtn.addEventListener("click", () => {
+        if (state.selectedProjectId !== KINGDOM_VIEW_ID) {
+          state.lastNonKingdomProjectId = state.selectedProjectId || ALL_PROJECTS_ID;
+        }
+        state.selectedProjectId = KINGDOM_VIEW_ID;
+        state.checkedIssueIds.clear();
+        state.selectMode = false;
+        state.labelFilter = null;
+        localStorage.setItem("selected_project_id", KINGDOM_VIEW_ID);
+        closeMobileSidebar();
+        renderAll();
+      });
+      listEl.appendChild(kBtn);
 
       for (let pIdx = 0; pIdx < state.projects.length; pIdx++) {
         const project = state.projects[pIdx];
@@ -5702,9 +6378,22 @@
       }
       const activeLabel = state.labelFilter ? state.labels.find(l => l.id === state.labelFilter) : null;
 
+      const isKingdom = state.selectedProjectId === KINGDOM_VIEW_ID;
+      document.body.classList.toggle("kingdom-mode", isKingdom);
+      const kToggleBtn = document.getElementById("kingdom-toggle-btn");
+      const kToggleTxt = document.getElementById("kingdom-toggle-text");
+      if (kToggleBtn) kToggleBtn.classList.toggle("active", isKingdom);
+      if (kToggleTxt) kToggleTxt.textContent = isKingdom ? "返回清單" : "生活領地";
+
       let accentColor = "#4EA7FC";
       crumbIcon.innerHTML = "";
-      if (state.selectedProjectId === ALL_PROJECTS_ID) {
+      if (isKingdom) {
+        accentColor = "#4EA7FC";
+        crumbIcon.style.setProperty("--icon-color", accentColor);
+        crumbIcon.innerHTML = `<svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5L17 6.5V13.5L10 17.5L3 13.5V6.5L10 2.5Z"/><path d="M10 10L17 6.5M10 10L3 6.5M10 10V17.5"/></svg>`;
+        crumbName.textContent = "生活領地";
+        quickProjBtn.style.display = "none";
+      } else if (state.selectedProjectId === ALL_PROJECTS_ID) {
         const visual = getProjectVisual(null);
         accentColor = activeLabel?.color || visual.color;
         crumbIcon.style.setProperty("--icon-color", accentColor);
@@ -6587,10 +7276,517 @@
       }
     }
 
+    /* ================= Apple Design Living Kingdom Engine ================= */
+    const KINGDOM_TIER_LABELS = ["基地", "木構", "石殿", "主館"];
+    const KINGDOM_RING_SLOTS = [
+      { x: 500, y: 194 },
+      { x: 688, y: 262 },
+      { x: 738, y: 388 },
+      { x: 500, y: 466 },
+      { x: 262, y: 390 },
+      { x: 312, y: 262 },
+      { x: 620, y: 446 },
+      { x: 380, y: 446 }
+    ];
+
+    function getKingdomBuildingName(projectName) {
+      const n = projectName || "";
+      if (n.includes("2027") || n.includes("目標")) return "中央主城";
+      if (n.toLowerCase().includes("sublite") || n.includes("開發") || n.includes("翻譯")) return "發明工坊";
+      if (n.includes("交易") || n.includes("理財") || n.includes("投資")) return "黃金商會";
+      if (n.includes("自我") || n.includes("學習") || n.includes("閱讀")) return "大圖書館";
+      if (n.includes("運動") || n.includes("體能") || n.includes("健身")) return "訓練場";
+      if (n.includes("身體") || n.includes("健康")) return "療癒所";
+      if (n.includes("心理") || n.includes("心靈")) return "靜心殿";
+      return `${n}館`;
+    }
+
+    function getKingdomTier(doneCount) {
+      if (doneCount >= 5) return 4;
+      if (doneCount >= 3) return 3;
+      if (doneCount >= 1) return 2;
+      return 1;
+    }
+
+    function computeKingdomStats() {
+      let done = 0;
+      let progress = 0;
+      for (const issue of state.issues) {
+        const b = getBucket(issue);
+        if (b === "closed") done++;
+        else if (b === "progress") progress++;
+      }
+      const xp = done * 50 + progress * 20;
+      const level = Math.floor(xp / 150) + 1;
+      return { done, progress, xp, level };
+    }
+
+    function buildKingdomDistricts() {
+      if (!state.projects.length) return [];
+      const centerIdx = state.projects.findIndex(p => (p.name || "").includes("2027") || (p.name || "").includes("目標"));
+      const ordered = [...state.projects];
+      let centerProj = ordered[0];
+      if (centerIdx >= 0) {
+        centerProj = ordered.splice(centerIdx, 1)[0];
+      } else {
+        centerProj = ordered.shift();
+      }
+
+      const makeDistrict = (proj, x, y, isCenter) => {
+        const pIssues = state.issues.filter(i => i.project && i.project.id === proj.id);
+        const doneCount = pIssues.filter(i => getBucket(i) === "closed").length;
+        const progressCount = pIssues.filter(i => getBucket(i) === "progress").length;
+        const visual = getProjectVisual(proj);
+        return {
+          id: proj.id,
+          project: proj,
+          name: proj.name,
+          buildingName: isCenter && !proj.name.includes("2027") ? `${proj.name}主城` : getKingdomBuildingName(proj.name),
+          color: visual.color,
+          x,
+          y,
+          isCenter,
+          issues: pIssues,
+          doneCount,
+          progressCount,
+          tier: getKingdomTier(doneCount)
+        };
+      };
+
+      const districts = [makeDistrict(centerProj, 500, 322, true)];
+      ordered.forEach((proj, idx) => {
+        const slot = KINGDOM_RING_SLOTS[idx % KINGDOM_RING_SLOTS.length];
+        districts.push(makeDistrict(proj, slot.x, slot.y, false));
+      });
+      return districts;
+    }
+
+    function renderKingdomBuildingArt(d) {
+      const accent = d.color;
+      const tier = d.tier;
+      const hasProgress = d.progressCount > 0;
+      const winColor = hasProgress ? "var(--k-win-lit)" : "var(--k-win)";
+      const winClass = hasProgress ? ' class="k-win-work"' : "";
+
+      const beacon = hasProgress
+        ? `<circle class="k-beacon" cx="0" cy="${tier === 4 ? -96 : (tier === 3 ? -70 : -46)}" r="3.2" fill="${accent}" />`
+        : "";
+      const wisps = hasProgress
+        ? `<g transform="translate(13, ${tier === 4 ? -72 : (tier === 3 ? -52 : -34)})">
+             <circle class="k-wisp" cx="0" cy="0" r="3" style="fill: var(--ink-faint)" />
+             <circle class="k-wisp w2" cx="3" cy="-3" r="2.2" style="fill: var(--ink-faint)" />
+           </g>`
+        : "";
+      const worker = hasProgress
+        ? `<g transform="translate(26, 12)">
+             <ellipse cx="0" cy="1.5" rx="3.2" ry="1.4" style="fill: var(--k-shadow)" />
+             <rect x="-1.8" y="-6.5" width="3.6" height="7" rx="1.8" fill="${accent}" />
+             <circle cx="0" cy="-9" r="2.2" style="fill: var(--ink-strong)" />
+           </g>`
+        : "";
+
+      if (tier === 1) {
+        return `
+          <ellipse cx="0" cy="4" rx="32" ry="15" style="fill: var(--k-shadow)" />
+          <polygon points="-24,0 0,12 24,0 0,-12" style="fill: var(--k-bldg-t); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="-16,-2 0,-22 16,-2 0,6" style="fill: var(--k-bldg-l); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="0,-22 16,-2 0,6" style="fill: var(--k-bldg-r)" />
+          <circle cx="0" cy="-23" r="2.2" fill="${accent}" />
+          ${wisps}${worker}${beacon}
+        `;
+      }
+      if (tier === 2) {
+        return `
+          <ellipse cx="0" cy="7" rx="38" ry="17" style="fill: var(--k-shadow)" />
+          <polygon points="-24,2 0,14 0,-14 -24,-24" style="fill: var(--k-bldg-l); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="0,14 24,2 24,-24 0,-14" style="fill: var(--k-bldg-r); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="-26,-23 0,-36 26,-23 0,-12" style="fill: var(--k-bldg-t); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="-18,-22 0,-31 18,-22 0,-14" fill="${accent}" opacity="0.88" />
+          <rect${winClass} x="-15" y="-10" width="6" height="8" rx="1.5" style="fill: ${winColor}" />
+          <rect${winClass} x="8" y="-9" width="6" height="8" rx="1.5" style="fill: ${winColor}" opacity="0.85" />
+          ${wisps}${worker}${beacon}
+        `;
+      }
+      if (tier === 3) {
+        return `
+          <ellipse cx="0" cy="9" rx="44" ry="20" style="fill: var(--k-shadow)" />
+          <polygon points="-28,4 0,18 0,-16 -28,-30" style="fill: var(--k-bldg-l); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="0,18 28,4 28,-30 0,-16" style="fill: var(--k-bldg-r); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="-30,-29 0,-44 30,-29 0,-15" style="fill: var(--k-bldg-t); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="-22,-28 -11,-22 -11,-54 -22,-60" style="fill: var(--k-bldg-l); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="-11,-22 0,-28 0,-60 -11,-54" style="fill: var(--k-bldg-r); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+          <polygon points="-22,-60 -11,-66 0,-60 -11,-54" fill="${accent}" />
+          <rect${winClass} x="-18" y="-12" width="6" height="10" rx="2" style="fill: ${winColor}" />
+          <rect${winClass} x="-8" y="-7" width="5" height="9" rx="2" style="fill: ${winColor}" />
+          <rect${winClass} x="10" y="-11" width="7" height="10" rx="2" style="fill: ${winColor}" opacity="0.85" />
+          ${wisps}${worker}${beacon}
+        `;
+      }
+      return `
+        <ellipse cx="0" cy="12" rx="52" ry="24" style="fill: var(--k-shadow)" />
+        <polygon points="-34,6 0,23 0,-18 -34,-35" style="fill: var(--k-bldg-l); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+        <polygon points="0,23 34,6 34,-35 0,-18" style="fill: var(--k-bldg-r); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+        <polygon points="-36,-34 0,-52 36,-34 0,-16" style="fill: var(--k-bldg-t); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+        <polygon points="-20,-34 0,-24 0,-58 -20,-68" style="fill: var(--k-bldg-l); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+        <polygon points="0,-24 20,-34 20,-68 0,-58" style="fill: var(--k-bldg-r); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+        <polygon points="-22,-67 0,-78 22,-67 0,-56" style="fill: var(--k-bldg-t); stroke: var(--k-bldg-stroke)" stroke-width="0.8" />
+        <polygon points="-10,-68 0,-88 10,-68 0,-62" fill="${accent}" />
+        <rect${winClass} x="-22" y="-16" width="6" height="12" rx="2.5" style="fill: ${winColor}" />
+        <rect${winClass} x="-11" y="-10" width="6" height="12" rx="2.5" style="fill: ${winColor}" />
+        <rect${winClass} x="11" y="-14" width="6" height="12" rx="2.5" style="fill: ${winColor}" opacity="0.85" />
+        <rect${winClass} x="-10" y="-50" width="5" height="9" rx="2" style="fill: ${winColor}" />
+        <rect${winClass} x="5" y="-50" width="5" height="9" rx="2" style="fill: ${winColor}" opacity="0.85" />
+        ${wisps}${worker}${beacon}
+      `;
+    }
+
+    let kingdomDistrictsCache = [];
+    const kingdomCitizens = [];
+    const kingdomCouriers = [];
+    const kingdomBirds = [
+      { x: 180, y: 118, speed: 16, wingPhase: 0 },
+      { x: 205, y: 132, speed: 15, wingPhase: 1.4 }
+    ];
+    let kingdomRafId = null;
+    let kingdomLastFrame = 0;
+
+    function spawnKingdomCourier(projectId) {
+      const dist = kingdomDistrictsCache.find(d => d.id === projectId);
+      const center = kingdomDistrictsCache[0];
+      if (!dist || !center || dist.id === center.id) return;
+      kingdomCouriers.push({
+        fromX: dist.x,
+        fromY: dist.y + 8,
+        toX: center.x,
+        toY: center.y + 8,
+        t: 0,
+        speed: 0.55,
+        color: dist.color
+      });
+    }
+
+    function syncKingdomSociety() {
+      const districts = kingdomDistrictsCache;
+      if (districts.length < 2) return;
+      const stats = computeKingdomStats();
+      const targetPop = Math.min(18, Math.max(7, stats.done + 3));
+
+      // Remove citizens referencing deleted projects
+      const validIds = new Set(districts.map(d => d.id));
+      for (let i = kingdomCitizens.length - 1; i >= 0; i--) {
+        if (!validIds.has(kingdomCitizens[i].fromId) || !validIds.has(kingdomCitizens[i].toId)) {
+          kingdomCitizens.splice(i, 1);
+        }
+      }
+
+      while (kingdomCitizens.length < targetPop) {
+        const fromD = districts[kingdomCitizens.length % districts.length];
+        const others = districts.filter(d => d.id !== fromD.id);
+        const toD = others[Math.floor(Math.random() * others.length)];
+        kingdomCitizens.push({
+          fromId: fromD.id,
+          toId: toD.id,
+          t: Math.random(),
+          speed: 0.08 + Math.random() * 0.055,
+          pause: 0,
+          color: fromD.color,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      const active = districts.filter(d => d.progressCount > 0);
+      const tickerEl = document.getElementById("kingdom-ticker-text");
+      if (tickerEl) {
+        if (active.length > 0) {
+          const names = active.slice(0, 2).map(d => d.buildingName).join("、");
+          tickerEl.innerHTML = `<strong>${kingdomCitizens.length} 位居民</strong>活動中 · <strong>${names}</strong>作業中`;
+        } else {
+          tickerEl.innerHTML = `<strong>${kingdomCitizens.length} 位居民</strong>在領地內漫步`;
+        }
+      }
+    }
+
+    function tickKingdomSociety(now) {
+      if (state.selectedProjectId !== KINGDOM_VIEW_ID || document.visibilityState !== "visible") {
+        kingdomRafId = null;
+        return;
+      }
+      const dt = Math.min(0.05, (now - (kingdomLastFrame || now)) / 1000);
+      kingdomLastFrame = now;
+
+      const districts = kingdomDistrictsCache;
+      const byId = new Map(districts.map(d => [d.id, d]));
+      let cHtml = "";
+
+      for (const c of kingdomCitizens) {
+        const a = byId.get(c.fromId);
+        const b = byId.get(c.toId);
+        if (!a || !b) continue;
+        if (c.pause > 0) {
+          c.pause -= dt;
+        } else {
+          c.t += c.speed * dt;
+          if (c.t >= 1) {
+            c.t = 0;
+            c.fromId = c.toId;
+            const center = districts[0];
+            const pool = c.fromId === center.id
+              ? districts.slice(1)
+              : [center, ...districts.filter(d => d.id !== c.fromId && d.progressCount > 0)];
+            const nextD = pool[Math.floor(Math.random() * pool.length)] || center;
+            c.toId = nextD.id;
+            c.pause = 0.6 + Math.random() * 1.4;
+          }
+        }
+        const x = a.x + (b.x - a.x) * c.t;
+        const y = (a.y + 10) + ((b.y + 10) - (a.y + 10)) * c.t;
+        const bob = c.pause > 0 ? 0 : Math.abs(Math.sin(now * 0.011 + c.phase)) * 2.2;
+        cHtml += `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+            <ellipse cx="0" cy="1.5" rx="3" ry="1.3" style="fill: var(--k-shadow)" />
+            <g transform="translate(0, ${(-bob).toFixed(1)})">
+              <rect x="-1.7" y="-6.2" width="3.4" height="6.6" rx="1.7" fill="${c.color}" />
+              <circle cx="0" cy="-8.6" r="2" style="fill: var(--ink-strong)" />
+            </g>
+          </g>`;
+      }
+
+      for (let i = kingdomCouriers.length - 1; i >= 0; i--) {
+        const cr = kingdomCouriers[i];
+        cr.t += cr.speed * dt;
+        if (cr.t >= 1) {
+          kingdomCouriers.splice(i, 1);
+          continue;
+        }
+        const x = cr.fromX + (cr.toX - cr.fromX) * cr.t;
+        const y = cr.fromY + (cr.toY - cr.fromY) * cr.t;
+        const bob = Math.abs(Math.sin(now * 0.018)) * 3;
+        cHtml += `
+          <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+            <ellipse cx="0" cy="1.5" rx="3.5" ry="1.5" style="fill: var(--k-shadow)" />
+            <g transform="translate(0, ${(-bob).toFixed(1)})">
+              <rect x="-2" y="-6.8" width="4" height="7" rx="2" fill="${cr.color}" />
+              <circle cx="0" cy="-9.4" r="2.2" style="fill: var(--ink-strong)" />
+              <circle cx="4" cy="-7" r="2.4" fill="#ffd166" />
+            </g>
+          </g>`;
+      }
+
+      const cLayer = document.getElementById("kingdom-citizens-layer");
+      if (cLayer) cLayer.innerHTML = cHtml;
+
+      let bHtml = "";
+      for (const b of kingdomBirds) {
+        b.x += b.speed * dt;
+        b.y += Math.sin(now * 0.0008 + b.wingPhase) * 3 * dt;
+        if (b.x > 1030) {
+          b.x = -30;
+          b.y = 95 + Math.random() * 75;
+        }
+        const flap = Math.sin(now * 0.008 + b.wingPhase) * 2.5;
+        bHtml += `<path d="M${(b.x - 5).toFixed(1)},${(b.y + flap).toFixed(1)} Q${(b.x - 2).toFixed(1)},${(b.y - 2.5).toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)} Q${(b.x + 2).toFixed(1)},${(b.y - 2.5).toFixed(1)} ${(b.x + 5).toFixed(1)},${(b.y + flap).toFixed(1)}" fill="none" style="stroke: var(--ink-muted)" stroke-width="1.2" stroke-linecap="round" />`;
+      }
+      const bLayer = document.getElementById("kingdom-birds-layer");
+      if (bLayer) bLayer.innerHTML = bHtml;
+
+      kingdomRafId = requestAnimationFrame(tickKingdomSociety);
+    }
+
+    function renderKingdomView() {
+      if (state.selectedProjectId !== KINGDOM_VIEW_ID) {
+        if (kingdomRafId) {
+          cancelAnimationFrame(kingdomRafId);
+          kingdomRafId = null;
+        }
+        return;
+      }
+
+      const districts = buildKingdomDistricts();
+      kingdomDistrictsCache = districts;
+      const stats = computeKingdomStats();
+      document.getElementById("kingdom-lv").textContent = `Lv.${stats.level}`;
+      document.getElementById("kingdom-done-count").textContent = String(stats.done);
+
+      if (!state.kingdomSelectedProjectId || !districts.some(d => d.id === state.kingdomSelectedProjectId)) {
+        state.kingdomSelectedProjectId = districts[0]?.id || null;
+      }
+
+      // Draw roads from center to outer buildings + ring road
+      const roadsLayer = document.getElementById("kingdom-roads-layer");
+      if (roadsLayer) {
+        let rHtml = "";
+        const center = districts[0];
+        const ring = districts.slice(1);
+        if (center) {
+          for (const r of ring) {
+            rHtml += `<path d="M${center.x},${center.y} L${r.x},${r.y}" />`;
+          }
+          if (ring.length >= 2) {
+            const pts = ring.map(r => `${r.x},${r.y}`).join(" L");
+            rHtml += `<path d="M${pts} Z" stroke-width="2.4" opacity="0.65" />`;
+          }
+        }
+        roadsLayer.innerHTML = rHtml;
+      }
+
+      // Draw buildings sorted by isometric Y depth
+      const bLayer = document.getElementById("kingdom-buildings-layer");
+      bLayer.innerHTML = "";
+      const sorted = [...districts].sort((a, b) => a.y - b.y);
+      for (const d of sorted) {
+        const isSel = d.id === state.kingdomSelectedProjectId;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("class", `k-bldg-node${isSel ? " selected" : ""}${state.kingdomUpgradedProjectId === d.id ? " upgraded" : ""}`);
+        g.setAttribute("transform", `translate(${d.x}, ${d.y})`);
+
+        const halo = isSel
+          ? `<ellipse cx="0" cy="8" rx="52" ry="24" fill="none" stroke="${d.color}" stroke-width="1.6" opacity="0.72" />`
+          : "";
+        const shortName = d.name.length > 7 ? d.name.slice(0, 6) + "…" : d.name;
+        const label = `
+          <g transform="translate(0, 34)">
+            <rect x="-56" y="-11" width="112" height="22" rx="11" style="fill: var(--k-label-bg); stroke: ${isSel ? d.color : 'var(--k-label-border)'}" stroke-width="${isSel ? 1.2 : 0.7}" />
+            <circle cx="-41" cy="0" r="3.2" fill="${d.color}" />
+            <text x="-33" y="3.8" style="fill: var(--ink-strong)" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, PingFang TC, sans-serif">${shortName}</text>
+            <text x="46" y="3.5" text-anchor="end" style="fill: var(--ink-muted)" font-size="10.5" font-weight="500" font-family="-apple-system, sans-serif">Lv.${d.tier}</text>
+          </g>
+        `;
+        g.innerHTML = halo + renderKingdomBuildingArt(d) + label;
+        g.addEventListener("click", () => {
+          state.kingdomSelectedProjectId = d.id;
+          state.kingdomUpgradedProjectId = null;
+          renderKingdomView();
+        });
+        bLayer.appendChild(g);
+      }
+
+      // Render Right Inspector for Selected Building
+      const inspEl = document.getElementById("kingdom-inspector-content");
+      const quickInp = document.getElementById("kingdom-quick-input");
+      inspEl.innerHTML = "";
+      const sel = districts.find(d => d.id === state.kingdomSelectedProjectId);
+      if (sel) {
+        inspEl.style.setProperty("--k-accent", sel.color);
+        quickInp.placeholder = `新增任務到「${sel.name}」...`;
+        const total = sel.issues.length;
+        const pct = total ? Math.round((sel.doneCount / total) * 100) : 0;
+
+        const head = document.createElement("div");
+        head.className = "k-dist-head";
+        head.innerHTML = `
+          <div>
+            <div class="k-dist-eyebrow">${sel.name}</div>
+            <div class="k-dist-title">${sel.buildingName}</div>
+          </div>
+          <span class="k-tier-chip">Lv.${sel.tier} · ${KINGDOM_TIER_LABELS[sel.tier - 1]}</span>
+        `;
+        inspEl.appendChild(head);
+
+        const prog = document.createElement("div");
+        prog.className = "k-prog-box";
+        prog.innerHTML = `
+          <div class="k-prog-top">
+            <span>建築繁榮進度</span>
+            <span><strong>${sel.doneCount}</strong> / ${total} 完成</span>
+          </div>
+          <div class="k-prog-bar"><div class="k-prog-fill" style="width:${pct}%"></div></div>
+          <div class="k-tier-steps">
+            ${KINGDOM_TIER_LABELS.map((lbl, idx) => `<div class="k-tier-step${idx + 1 === sel.tier ? " active" : ""}">Lv.${idx + 1} ${lbl}</div>`).join("")}
+          </div>
+        `;
+        inspEl.appendChild(prog);
+
+        const tSec = document.createElement("div");
+        const tHead = document.createElement("div");
+        tHead.className = "k-tasks-head";
+        const tTitle = document.createElement("span");
+        tTitle.textContent = `任務清單 (${total})`;
+        const gotoBtn = document.createElement("button");
+        gotoBtn.type = "button";
+        gotoBtn.className = "k-goto-btn";
+        gotoBtn.textContent = "開啟完整表格 →";
+        gotoBtn.addEventListener("click", () => {
+          state.selectedProjectId = sel.id;
+          state.lastNonKingdomProjectId = sel.id;
+          localStorage.setItem("selected_project_id", sel.id);
+          renderAll();
+        });
+        tHead.append(tTitle, gotoBtn);
+        tSec.appendChild(tHead);
+
+        const rList = document.createElement("div");
+        rList.className = "k-rem-list";
+        if (sel.issues.length === 0) {
+          const emp = document.createElement("div");
+          emp.style.cssText = "padding:18px 14px; font-size:13px; color:var(--ink-faint); text-align:center;";
+          emp.textContent = "這個分類還沒有任務，下方可直接新增。";
+          rList.appendChild(emp);
+        } else {
+          // Order: progress -> open -> closed
+          const orderRank = { progress: 0, open: 1, closed: 2 };
+          const sortedIssues = [...sel.issues].sort((a, b) =>
+            orderRank[getBucket(a)] - orderRank[getBucket(b)] ||
+            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+          );
+          for (const issue of sortedIssues) {
+            const bucket = getBucket(issue);
+            const row = document.createElement("div");
+            row.className = `k-rem-row ${bucket}`;
+
+            const check = document.createElement("button");
+            check.type = "button";
+            check.className = "k-rem-check";
+            check.title = "切換狀態 (Open → 進行中 → Closed)";
+            if (bucket === "closed") {
+              check.innerHTML = `<svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5L6.5 11.5L12.5 5"/></svg>`;
+            }
+            check.addEventListener("click", e => {
+              e.stopPropagation();
+              const prevTier = sel.tier;
+              const nextBucket = bucket === "open" ? "progress" : (bucket === "progress" ? "closed" : "open");
+              if (nextBucket === "closed") {
+                spawnKingdomCourier(sel.id);
+                if (getKingdomTier(sel.doneCount + 1) > prevTier) {
+                  state.kingdomUpgradedProjectId = sel.id;
+                }
+              }
+              updateIssueBucket(issue, nextBucket);
+            });
+
+            const body = document.createElement("div");
+            body.className = "k-rem-body";
+            const statusText = bucket === "closed" ? "已完成" : (bucket === "progress" ? "進行中 · 成員作業中" : "待處理");
+            body.innerHTML = `<div class="k-rem-title"></div><div class="k-rem-sub">${statusText}</div>`;
+            body.querySelector(".k-rem-title").textContent = issue.title;
+
+            row.addEventListener("click", () => {
+              flushDetailEdits();
+              state.selectedIssueId = state.selectedIssueId === issue.id ? null : issue.id;
+              state.editingCommentId = null;
+              state.descDirty = false;
+              renderAll();
+            });
+
+            row.append(check, body);
+            rList.appendChild(row);
+          }
+        }
+        tSec.appendChild(rList);
+        inspEl.appendChild(tSec);
+      }
+
+      syncKingdomSociety();
+      if (!kingdomRafId) {
+        kingdomLastFrame = performance.now();
+        kingdomRafId = requestAnimationFrame(tickKingdomSociety);
+      }
+    }
+
     function renderAll() {
       renderSidebar();
       renderPageHeader();
       renderDatabaseTable();
+      renderKingdomView();
       renderDetailPane();
     }
 
@@ -6822,6 +8018,31 @@
     document.getElementById("api-key-btn").addEventListener("click", () => {
       closeMobileSidebar();
       openAuthModal(Boolean(getApiKey()));
+    });
+
+    document.getElementById("kingdom-toggle-btn").addEventListener("click", () => {
+      if (state.selectedProjectId === KINGDOM_VIEW_ID) {
+        const backId = state.lastNonKingdomProjectId && state.lastNonKingdomProjectId !== KINGDOM_VIEW_ID
+          ? state.lastNonKingdomProjectId
+          : ALL_PROJECTS_ID;
+        state.selectedProjectId = backId;
+      } else {
+        state.lastNonKingdomProjectId = state.selectedProjectId || ALL_PROJECTS_ID;
+        state.selectedProjectId = KINGDOM_VIEW_ID;
+      }
+      state.checkedIssueIds.clear();
+      state.selectMode = false;
+      localStorage.setItem("selected_project_id", state.selectedProjectId);
+      renderAll();
+    });
+
+    document.getElementById("kingdom-quick-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const inp = document.getElementById("kingdom-quick-input");
+      const val = inp.value.trim();
+      if (!val || !state.kingdomSelectedProjectId) return;
+      inp.value = "";
+      await createIssue(val, 0, state.kingdomSelectedProjectId);
     });
 
     // Quick Composer
