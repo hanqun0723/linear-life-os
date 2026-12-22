@@ -782,9 +782,9 @@
     }
 
     .page-container {
-      max-width: 1040px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 24px clamp(16px, 4vw, 48px) 88px;
+      padding: 22px clamp(16px, 2.8vw, 32px) 88px;
       transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1115,7 +1115,7 @@
 
     .db-grid {
       display: grid;
-      grid-template-columns: minmax(185px, 1fr) 86px 84px 96px 110px 146px 150px;
+      grid-template-columns: minmax(280px, 1fr) 84px 72px 86px 92px 104px 108px;
       min-width: 0;
     }
 
@@ -1123,7 +1123,7 @@
       display: flex;
       align-items: center;
       gap: 5px;
-      padding: 11px 12px;
+      padding: 11px 8px;
       border-bottom: 1px solid var(--border);
       background: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
       font-size: 12px;
@@ -1171,8 +1171,8 @@
     .db-cell {
       display: flex;
       align-items: center;
-      padding: 13px 12px;
-      min-height: 50px;
+      padding: 12px 8px;
+      min-height: 48px;
       border-bottom: 1px solid var(--border);
       cursor: pointer;
       transition: background 0.12s;
@@ -1185,15 +1185,44 @@
 
     /* Col 1: Ticket Title + Project Badge + Note Count */
     .name-cell {
+      position: relative;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .name-cell .row-actions {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 4px 2px 10px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, transparent 0%, var(--bg-hover) 24%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease;
+    }
+
+    .db-row:hover .name-cell .row-actions {
+      opacity: 1;
+      pointer-events: auto;
     }
 
     .name-left {
       display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .name-body {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 4px 8px;
       min-width: 0;
       flex: 1;
     }
@@ -1201,6 +1230,7 @@
     .row-dot {
       width: 18px;
       height: 18px;
+      margin-top: 2px;
       border-radius: 50%;
       flex-shrink: 0;
       border: none;
@@ -1251,10 +1281,10 @@
     .ticket-name {
       font-size: 14px;
       font-weight: 500;
+      line-height: 1.45;
       color: var(--ink-strong);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
     }
 
     .db-row.is-closed .ticket-name {
@@ -1513,13 +1543,13 @@
     .time-cell {
       justify-content: flex-end;
       text-align: right;
-      font-size: 12.5px;
+      font-size: 12px;
       letter-spacing: 0.01em;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
-      padding-left: 16px;
-      padding-right: 16px;
+      padding-left: 8px;
+      padding-right: 12px;
     }
 
     .time-cell:last-child { padding-right: 16px; }
@@ -2427,9 +2457,9 @@
 
     .date-clear-btn:hover { background: rgba(224, 82, 76, 0.16); }
 
-    @container workspace (max-width: 960px) {
+    @container workspace (max-width: 1020px) {
       .db-grid {
-        grid-template-columns: minmax(170px, 1fr) 84px 82px 96px 108px 148px;
+        grid-template-columns: minmax(240px, 1fr) 82px 72px 86px 90px 108px;
         min-width: 0;
       }
       .db-grid > .head-opened,
@@ -2442,9 +2472,9 @@
       }
     }
 
-    @container workspace (max-width: 760px) {
+    @container workspace (max-width: 820px) {
       .db-grid {
-        grid-template-columns: minmax(145px, 1fr) 82px 80px 94px 104px;
+        grid-template-columns: minmax(210px, 1fr) 82px 72px 86px 90px;
         min-width: 0;
       }
       .db-grid > .head-modified,
@@ -2453,7 +2483,15 @@
       }
     }
 
-    @container workspace (max-width: 620px) {
+    @container workspace (max-width: 640px) {
+      .db-grid {
+        grid-template-columns: minmax(180px, 1fr) 78px 68px 84px;
+        min-width: 0;
+      }
+      .db-grid > .head-due,
+      .db-row > .due-cell {
+        display: none;
+      }
       .hero-meta {
         display: none;
       }
@@ -4699,6 +4737,14 @@
       const d = new Date(iso);
       const base = `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
       return withSeconds ? `${base}:${pad2(d.getSeconds())}` : base;
+    }
+
+    function formatTableDateTime(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      const now = new Date();
+      const mmdd = `${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      return d.getFullYear() === now.getFullYear() ? mmdd : `${d.getFullYear()}/${mmdd}`;
     }
 
     function formatRelative(iso) {
@@ -7071,16 +7117,20 @@
         });
         nameLeft.appendChild(dot);
 
+        const nameBody = document.createElement("div");
+        nameBody.className = "name-body";
+
         const titleSpan = document.createElement("span");
         titleSpan.className = "ticket-name";
         titleSpan.textContent = issue.title;
-        nameLeft.appendChild(titleSpan);
+        titleSpan.title = issue.title;
+        nameBody.appendChild(titleSpan);
 
         if (state.selectedProjectId === ALL_PROJECTS_ID && issue.project) {
           const pChip = document.createElement("span");
           pChip.className = "proj-chip";
           pChip.appendChild(createProjectChipContent(issue.project));
-          nameLeft.appendChild(pChip);
+          nameBody.appendChild(pChip);
         }
 
         for (const label of getIssueLabels(issue)) {
@@ -7090,7 +7140,7 @@
             e.stopPropagation();
             openLabelPopover(lChip, { issue });
           });
-          nameLeft.appendChild(lChip);
+          nameBody.appendChild(lChip);
         }
 
         const noteCount = issue.comments?.nodes?.length || 0;
@@ -7098,8 +7148,10 @@
           const nChip = document.createElement("span");
           nChip.className = "note-chip";
           nChip.innerHTML = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11v7.5h-6l-3.2 2.4V11H2.5z"/></svg><span>${noteCount}</span>`;
-          nameLeft.appendChild(nChip);
+          nameBody.appendChild(nChip);
         }
+
+        nameLeft.appendChild(nameBody);
 
         const rowActions = document.createElement("div");
         rowActions.className = "row-actions";
@@ -7190,7 +7242,7 @@
         // Col 6: Opened
         const openedCell = document.createElement("div");
         openedCell.className = "db-cell time-cell opened-cell";
-        openedCell.textContent = formatDateTime(issue.createdAt);
+        openedCell.textContent = formatTableDateTime(issue.createdAt);
         openedCell.title = `建立於 ${formatDateTime(issue.createdAt, true)} (${formatRelative(issue.createdAt)})`;
         openedCell.addEventListener("click", onRowClick);
 
@@ -7199,7 +7251,7 @@
         modifiedCell.className = "db-cell time-cell modified-cell";
         const fullTimeSpan = document.createElement("span");
         fullTimeSpan.className = "time-full";
-        fullTimeSpan.textContent = formatDateTime(issue.updatedAt);
+        fullTimeSpan.textContent = formatTableDateTime(issue.updatedAt);
         const relTimeSpan = document.createElement("span");
         relTimeSpan.className = "time-rel";
         relTimeSpan.textContent = formatRelative(issue.updatedAt);
